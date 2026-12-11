@@ -9,14 +9,14 @@ String errorText(Object e, String fallback) {
   if (e is BusinessException) {
     // 非 0 业务码：服务端 msg 优先，缺失时用 code 兜底
     final m = e.message?.trim() ?? '';
-    return m.isEmpty ? '请求失败 (code: ${e.code})' : _localizeServerMsg(m);
+    return m.isEmpty ? 'リクエストに失敗しました (code: ${e.code})' : _localizeServerMsg(m);
   }
   if (e is DioException) {
     final resp = e.response;
     if (resp != null) {
       // 业务码 401 由拦截器转成 DioException 抛出，提示语面向用户更准确
       final body = resp.data;
-      if (body is Map && body['code'] == 401) return '登录已过期，请重新登录';
+      if (body is Map && body['code'] == 401) return 'ログインの有効期限が切れました。もう一度ログインしてください';
       if (body is Map &&
           body['msg'] != null &&
           body['msg'].toString().isNotEmpty) {
@@ -25,24 +25,24 @@ String errorText(Object e, String fallback) {
       if (body is String && body.isNotEmpty) {
         return _localizeServerMsg(body);
       }
-      return '请求失败 (${resp.statusCode})';
+      return 'リクエストに失敗しました (${resp.statusCode})';
     }
     switch (e.type) {
       case DioExceptionType.connectionTimeout:
       case DioExceptionType.sendTimeout:
       case DioExceptionType.receiveTimeout:
       case DioExceptionType.transformTimeout:
-        return '网络超时';
+        return '通信がタイムアウトしました';
       case DioExceptionType.badCertificate:
-        return '证书校验失败';
+        return '証明書の検証に失敗しました';
       case DioExceptionType.badResponse:
-        return '服务器响应异常';
+        return 'サーバーの応答が不正です';
       case DioExceptionType.connectionError:
-        return '网络连接失败';
+        return 'ネットワークに接続できません';
       case DioExceptionType.cancel:
-        return '已取消';
+        return 'キャンセルしました';
       case DioExceptionType.unknown:
-        return '网络错误';
+        return 'ネットワークエラー';
     }
   }
   if (e is FormatException) {
@@ -73,7 +73,7 @@ String _localizeServerMsg(String m) {
       lower.contains('name existed') ||
       lower.contains('already exist') ||
       lower.contains('duplicate')) {
-    return '目标位置已存在同名文件';
+    return '移動先に同じ名前のファイルがあります';
   }
   return m;
 }

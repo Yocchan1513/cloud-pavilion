@@ -118,7 +118,7 @@ class DioUtil {
           requestOptions: response.requestOptions,
           response: response,
           type: DioExceptionType.badResponse,
-          message: '未登录',
+          message: 'ログインしていません',
         ),
       );
       return;
@@ -230,7 +230,7 @@ class DioUtil {
   Future<void> _doRefresh() async {
     final refreshToken = await TokenManager.getRefreshToken();
     if (refreshToken.isEmpty) {
-      throw NotLoginException("refresh token 不存在");
+      throw NotLoginException("ログイン情報がありません。もう一度ログインしてください");
     }
     final baseUrl = await SpUtils.getString('CurrentBaseUrl');
     final userName = await SpUtils.getString('currentUserName');
@@ -240,7 +240,7 @@ class DioUtil {
     );
     final body = response.data;
     if (body is! Map || body['code'] != 0) {
-      throw NotLoginException("刷新 token 失败");
+      throw NotLoginException("ログイン情報の更新に失敗しました");
     }
     final data = body['data'] as Map<String, dynamic>;
     // 刷新期间账号可能已切换/登出（切号、改密、退出登录）：

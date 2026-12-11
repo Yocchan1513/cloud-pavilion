@@ -7,7 +7,7 @@ class BusinessException implements Exception {
   BusinessException(this.code, this.message, this.data);
 
   @override
-  String toString() => message ?? '请求失败 (code: $code)';
+  String toString() => message ?? 'リクエストに失敗しました (code: $code)';
 
   /// 解析响应 body：非 0 业务码（[checkCode] 开启时）返回对应异常，否则返回 null。
   /// 纯函数，便于单元测试统一业务码校验逻辑。

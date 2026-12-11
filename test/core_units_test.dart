@@ -22,7 +22,7 @@ void main() {
           data: {'code': 40005, 'msg': 'Object existed'},
         ),
       );
-      expect(errorText(e, '网络错误'), '目标位置已存在同名文件');
+      expect(errorText(e, '网络错误'), '移動先に同じ名前のファイルがあります');
     });
 
     test('连接超时映射为「网络超时」', () {
@@ -30,7 +30,7 @@ void main() {
         type: DioExceptionType.connectionTimeout,
         requestOptions: RequestOptions(path: '/api'),
       );
-      expect(errorText(e, '网络错误'), '网络超时');
+      expect(errorText(e, '网络错误'), '通信がタイムアウトしました');
     });
 
     test('普通 Exception 去除 Exception: 前缀', () {
