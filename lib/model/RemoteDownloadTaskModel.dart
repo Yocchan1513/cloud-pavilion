@@ -82,34 +82,34 @@ class RemoteDownloadTaskModel {
       final seg = Uri.decodeComponent(idx < 0 ? raw : raw.substring(idx + 1));
       if (seg.isNotEmpty && seg != raw) return seg;
     }
-    return '离线下载任务';
+    return 'オフラインダウンロード';
   }
 
   /// 状态文案
   String get statusText {
     switch (status) {
       case 'queued':
-        return '排队中';
+        return '待機中';
       case 'processing':
       case 'suspending':
         switch (phase) {
           case 'monitor':
-            return '下载中';
+            return 'ダウンロード中';
           case 'transfer':
-            return '传输中';
+            return '転送中';
           case 'seeding':
-            return '做种中';
+            return 'シード中';
           default:
-            return '处理中';
+            return '処理中';
         }
       case 'completed':
-        return '已完成';
+        return '完了';
       case 'error':
-        return '失败';
+        return '失敗';
       case 'canceled':
-        return '已取消';
+        return 'キャンセル済み';
       default:
-        return '未知状态';
+        return '状態不明';
     }
   }
 
@@ -118,7 +118,7 @@ class RemoteDownloadTaskModel {
     final m = (errorMessage ?? '').isNotEmpty
         ? errorMessage!
         : (error ?? '');
-    return m.isEmpty ? '未知错误' : m;
+    return m.isEmpty ? '不明なエラー' : m;
   }
 
   static int _intOf(dynamic v) {

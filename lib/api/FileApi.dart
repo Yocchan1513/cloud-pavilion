@@ -369,7 +369,7 @@ class FileApi {
     if (data == null) {
       // 服务器拒绝了上传会话创建，透出具体原因
       throw DebugReportException(
-          result['msg']?.toString() ?? '创建上传会话失败');
+          result['msg']?.toString() ?? 'アップロードを開始できませんでした');
     }
     return data;
   }

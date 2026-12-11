@@ -147,12 +147,12 @@ class WorkflowTaskManager extends ChangeNotifier {
     _persist();
     // 列表缓存失效：压缩包 / 解压结果出现后重新拉取
     FileApi.invalidateListCache();
-    final label = desc.isEmpty ? '后台任务' : desc;
+    final label = desc.isEmpty ? 'バックグラウンド処理' : desc;
     final msg = ok
-        ? '$label 已完成'
+        ? '$label が完了しました'
         : unknown
-            ? '$label 状态未知，请稍后查看'
-            : '$label 失败';
+            ? '$label の状態がわかりません。しばらくしてから確認してください'
+            : '$label に失敗しました';
     // 成功浅绿 / 失败浅红 / 状态未知浅黄
     final type = ok
         ? ToastType.success

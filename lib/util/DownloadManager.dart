@@ -131,9 +131,9 @@ class DownloadManager extends ChangeNotifier {
               t.progress = t.downloaded / t.totalSize;
             }
             final mb = (t.downloaded / 1024 / 1024).toStringAsFixed(1);
-            t.error = '下载中断（已下载 $mb MB，可继续）';
+            t.error = 'ダウンロードが中断されました（$mb MB まで完了、再開できます）';
           } else {
-            t.error = '下载已中断';
+            t.error = 'ダウンロードが中断されました';
           }
         }
         tasks.add(t);
@@ -211,9 +211,9 @@ class DownloadManager extends ChangeNotifier {
     }
     if (res != null && res['needPermission'] == true) {
       throw _StoragePermissionException(
-          '需要开启「所有文件访问」权限才能保存到 /storage/emulated/0/cloudreve');
+          '/storage/emulated/0/cloudreve に保存するには「すべてのファイルへのアクセス」権限が必要です');
     }
-    throw Exception('无法创建下载目录 /storage/emulated/0/cloudreve');
+    throw Exception('保存先フォルダ /storage/emulated/0/cloudreve を作成できません');
   }
 
   /// 系统下载目录模式的临时下载目录（完成后转入系统 Download）
@@ -329,10 +329,10 @@ class DownloadManager extends ChangeNotifier {
       _tokens.remove(task);
       if (e is _StoragePermissionException) {
         _downloadsChannel.invokeMethod('openAllFilesAccess');
-        SmartDialog.showToast('下载「${task.name}」失败：${e.message}');
+        SmartDialog.showToast('「${task.name}」のダウンロードに失敗しました：${e.message}');
       } else {
         SmartDialog.showToast(
-            '下载「${task.name}」失败：${errorText(e, '无法创建下载目录')}');
+            '「${task.name}」のダウンロードに失敗しました：${errorText(e, '保存先フォルダを作成できません')}');
       }
       _notifyImmediate();
       return;
@@ -374,14 +374,14 @@ class DownloadManager extends ChangeNotifier {
         task.status = DownloadStatus.paused;
       } else {
         task.status = DownloadStatus.failed;
-        task.error = errorText(e, '网络错误');
-        SmartDialog.showToast('下载「${task.name}」失败：${task.error}');
+        task.error = errorText(e, 'ネットワークエラー');
+        SmartDialog.showToast('「${task.name}」のダウンロードに失敗しました：${task.error}');
       }
       _notifyImmediate();
     } catch (e) {
       task.status = DownloadStatus.failed;
-      task.error = errorText(e, '保存文件失败');
-      SmartDialog.showToast('下载「${task.name}」失败：${task.error}');
+      task.error = errorText(e, 'ファイルを保存できませんでした');
+      SmartDialog.showToast('「${task.name}」のダウンロードに失敗しました：${task.error}');
       // 转入系统下载目录失败：清理临时文件
       if (systemDownloads) {
         final tmp = File(workingPath);
@@ -467,7 +467,7 @@ class DownloadManager extends ChangeNotifier {
       {'fileName': name, 'sourcePath': tempPath},
     );
     if (path == null || path.isEmpty) {
-      throw Exception('保存到系统下载目录失败');
+      throw Exception('端末の Download フォルダに保存できませんでした');
     }
     return path;
   }
