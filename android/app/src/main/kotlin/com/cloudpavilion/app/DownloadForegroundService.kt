@@ -131,8 +131,8 @@ class DownloadForegroundService : Service() {
             Intent(this, MainActivity::class.java),
             PendingIntent.FLAG_IMMUTABLE
         )
-        val text = if (file.isEmpty()) "$count件をダウンロード中"
-            else "$count件 · ${percent}% · $file"
+        val text = if (file.isEmpty()) "${count}件をダウンロード中"
+            else "${count}件 · ${percent}% · $file"
         return NotificationCompat.Builder(this, CHANNEL_ID)
             .setSmallIcon(android.R.drawable.stat_sys_download)
             .setContentTitle("雲閣 · ダウンロード中")
