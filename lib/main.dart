@@ -30,14 +30,14 @@ void main() {
 Future<Widget> bootstrap() async {
   // 音频后台播放：注册系统媒体通知栏（Android 前台服务 / iOS 后台音频），
   // 通知栏按钮由 ReveAudioHandler 自定义（仅上一曲/播放暂停/下一曲）
-  ReveAudioHandler.instance = (await AudioService.init(
+  ReveAudioHandler.instance = await AudioService.init(
     builder: () => ReveAudioHandler(),
     config: AudioServiceConfig(
       androidNotificationChannelId: 'com.cloudpavilion.app.audio',
       androidNotificationChannelName: '音楽再生',
       androidNotificationOngoing: true,
     ),
-  )) as ReveAudioHandler;
+  );
   var isLogin = await SpUtils.getBool("isLogin");
   // 同步初始登录态到全局守卫（未登录进登录页，已登录进主界面）
   AuthState.isLoggedIn.value = isLogin;

@@ -2,7 +2,6 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
-import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/foundation.dart';
 import 'package:cloudpavilion/api/FileApi.dart';
 import 'package:cloudpavilion/exception/BusinessException.dart';
@@ -75,6 +74,9 @@ class UploadManager extends ChangeNotifier {
   /// 进度回调每 250ms 就会 notifyListeners 一次，若列表页直接监听
   /// [UploadManager] 本身，上传期间会持续以同样频率重新拉取一次目录。
   final ValueNotifier<int> listChanged = ValueNotifier(0);
+
+  /// 画面側からの再描画要求（下拉刷新用）
+  void refresh() => notifyListeners();
 
   /// 状态变化：立即通知并持久化
   void _notifyImmediate() {

@@ -35,7 +35,7 @@ class AppExceptionHandle {
       WidgetsFlutterBinding.ensureInitialized();
       final app = await buildApp();
       runApp(app);
-    }, (error, stack) => {catchError(error, stack)});
+    }, (error, stack) => catchError(error, stack));
   }
 
   ///对搜集的 异常进行处理  上报等等

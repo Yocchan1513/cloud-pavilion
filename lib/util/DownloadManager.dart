@@ -50,6 +50,9 @@ class DownloadManager extends ChangeNotifier {
   /// 前台通知更新节流：上次更新时间
   DateTime _lastFgUpdate = DateTime.fromMillisecondsSinceEpoch(0);
 
+  /// 画面側からの再描画要求（下拉刷新用）
+  void refresh() => notifyListeners();
+
   /// 状态变化：立即通知并持久化
   void _notifyImmediate() {
     _lastNotify = DateTime.now();

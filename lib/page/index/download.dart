@@ -34,8 +34,8 @@ class _DownloadState extends State<Download>
   /// 下拉刷新：重新触发下载 / 上传列表重建
   /// （本地任务实时更新，无需网络请求，仅重绘 UI）
   Future<void> _refresh() async {
-    DownloadManager.instance.notifyListeners();
-    UploadManager.instance.notifyListeners();
+    DownloadManager.instance.refresh();
+    UploadManager.instance.refresh();
   }
 
   /// 弹出「并行上传数量」设置弹窗（参考网页版的并发设置，1~20）

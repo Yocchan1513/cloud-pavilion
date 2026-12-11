@@ -323,7 +323,7 @@ class DioUtil {
       final biz = BusinessException.fromBody(body, checkCode: checkCode);
       if (biz != null) throw biz;
       return body;
-    } on DioException catch (e) {
+    } on DioException {
       rethrow;
     }
   }

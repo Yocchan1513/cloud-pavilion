@@ -37,8 +37,7 @@ jobs:
 
       - run: flutter --version
       - run: flutter pub get
-      # 元コード由来の warning が残っているため、error のみで失敗させる
-      - run: flutter analyze --no-fatal-infos --no-fatal-warnings
+      - run: flutter analyze --no-fatal-infos
 
       - name: 署名鍵を Secrets から展開
         if: env.SIGNING == 'true'
