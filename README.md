@@ -62,7 +62,7 @@
 
 ## 動作環境
 
-- Flutter 3.44 以上 / Dart 3.12 以上（`pubspec.lock` の要件）
+- Flutter 3.44 系（CI は 3.44.9 で固定。3.47 以降は Gradle / Android Gradle Plugin の更新が必要）
 - Android 7.0（API 24）以上
 - Cloudreve V4 のサーバー（自分で用意したもの）
 

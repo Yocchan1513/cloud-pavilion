@@ -32,6 +32,8 @@ jobs:
 
       - uses: subosito/flutter-action@v2
         with:
+          # 3.47 以降は Gradle 8.14+ / AGP 8.11+ が必要。現在の Android 設定（Gradle 8.9 / AGP 8.7）に合わせて固定
+          flutter-version: 3.44.9
           channel: stable
           cache: true
 
