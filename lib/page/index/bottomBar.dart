@@ -66,25 +66,25 @@ class _BottomState extends State<Bottom> {
                     children: [
                       _NavItem(
                         icon: Icons.cloud_outlined,
-                        label: '存储',
+                        label: 'ファイル',
                         active: _selectedIndex == 0,
                         onTap: () => _switch(0),
                       ),
                       _NavItem(
                         icon: Icons.category_outlined,
-                        label: '分类',
+                        label: 'カテゴリ',
                         active: _selectedIndex == 1,
                         onTap: () => _switch(1),
                       ),
                       _NavItem(
                         icon: Icons.import_export,
-                        label: '传输',
+                        label: '転送',
                         active: _selectedIndex == 2,
                         onTap: () => _switch(2),
                       ),
                       _NavItem(
                         icon: Icons.account_circle_outlined,
-                        label: '用户',
+                        label: 'マイページ',
                         active: _selectedIndex == 3,
                         onTap: () => _switch(3),
                       ),

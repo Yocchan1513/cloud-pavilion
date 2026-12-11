@@ -37,14 +37,14 @@ class MainActivity : FlutterFragmentActivity() {
                         try {
                             result.success(saveToDownloads(fileName, sourcePath))
                         } catch (e: Exception) {
-                            result.error("SAVE_FAILED", e.message ?: "保存失败", null)
+                            result.error("SAVE_FAILED", e.message ?: "保存に失敗しました", null)
                         }
                     }
                     "ensureAppDownloadDir" -> {
                         try {
                             result.success(ensureAppDownloadDir())
                         } catch (e: Exception) {
-                            result.error("ENSURE_FAILED", e.message ?: "创建目录失败", null)
+                            result.error("ENSURE_FAILED", e.message ?: "フォルダを作成できませんでした", null)
                         }
                     }
                     "openAllFilesAccess" -> {
@@ -109,7 +109,7 @@ class MainActivity : FlutterFragmentActivity() {
     /// 将已下载的临时文件写入系统公共 Download 目录
     private fun saveToDownloads(fileName: String, sourcePath: String): String {
         val source = File(sourcePath)
-        if (!source.exists()) throw Exception("源文件不存在")
+        if (!source.exists()) throw Exception("元のファイルが見つかりません")
         return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             // Android 10+（分区存储）：通过 MediaStore 写入公共下载目录
             val values = ContentValues().apply {
@@ -119,10 +119,10 @@ class MainActivity : FlutterFragmentActivity() {
             }
             val uri = contentResolver.insert(
                 MediaStore.Downloads.EXTERNAL_CONTENT_URI, values
-            ) ?: throw Exception("无法在下载目录创建文件")
+            ) ?: throw Exception("Download フォルダにファイルを作成できません")
             contentResolver.openOutputStream(uri)?.use { out ->
                 source.inputStream().use { it.copyTo(out) }
-            } ?: throw Exception("无法写入文件")
+            } ?: throw Exception("ファイルに書き込めません")
             source.delete()
             "${Environment.DIRECTORY_DOWNLOADS}/$fileName"
         } else {
@@ -141,7 +141,7 @@ class MainActivity : FlutterFragmentActivity() {
     /// 创建应用专属下载目录 /storage/emulated/0/cloudreve
     private fun ensureAppDownloadDir(): Map<String, Any> {
         val root = Environment.getExternalStorageDirectory()
-            ?: throw Exception("无法访问外部存储")
+            ?: throw Exception("端末のストレージにアクセスできません")
         val folder = File(root, "cloudreve")
         // Android 11+ 需「所有文件访问」权限才能写入公共存储根目录
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {

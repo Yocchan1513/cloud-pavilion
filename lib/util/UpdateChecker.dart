@@ -18,10 +18,10 @@ class UpdateChecker {
 
   /// GitHub Releases 最新版本 API（未认证限流 60 次/小时/IP，App 低频检查足够）
   static const String _latestApi =
-      'https://api.github.com/repos/Miriy-been/cloud-pavilion/releases/latest';
+      'https://api.github.com/repos/Yocchan1513/cloud-pavilion/releases/latest';
   /// 项目发布主页（release 无 APK 附件时的兜底下载入口）
   static const String _releasesPage =
-      'https://github.com/Miriy-been/cloud-pavilion/releases';
+      'https://github.com/Yocchan1513/cloud-pavilion/releases';
 
   static const String _lastPromptKey = 'update_last_prompt_at';
   static const Duration _autoCooldown = Duration(hours: 24);
@@ -60,13 +60,13 @@ class UpdateChecker {
         await _showUpdateDialog(context, data, tag, current);
       } else if (manual && context != null && context.mounted) {
         ScaffoldMessenger.of(context)
-            .showSnackBar(appSnack('当前已是最新版本 v$current'));
+            .showSnackBar(appSnack('最新バージョン（v$current）を使用中です'));
       }
     } catch (_) {
       // 无网络 / 超时 / 仓库不可达：自动检查静默
       if (manual && context != null && context.mounted) {
         ScaffoldMessenger.of(context)
-            .showSnackBar(appSnack('检查更新失败，请稍后再试'));
+            .showSnackBar(appSnack('アップデートを確認できませんでした。しばらくしてから再度お試しください'));
       }
     }
   }
@@ -149,7 +149,7 @@ class UpdateChecker {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          '发现新版本 v$tag',
+                          '新しいバージョン v$tag があります',
                           style: TextStyle(
                             fontSize: 17,
                             fontWeight: FontWeight.w700,
@@ -158,7 +158,7 @@ class UpdateChecker {
                         ),
                         const SizedBox(height: 3),
                         Text(
-                          '当前版本 v$current',
+                          '現在のバージョン v$current',
                           style: TextStyle(
                               fontSize: 12.5, color: AppColors.ink3),
                         ),
@@ -201,7 +201,7 @@ class UpdateChecker {
                         padding: const EdgeInsets.symmetric(vertical: 12),
                       ),
                       onPressed: () => Navigator.pop(ctx),
-                      child: const Text('稍后提醒'),
+                      child: const Text('あとで'),
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -216,7 +216,7 @@ class UpdateChecker {
                         launchUrl(Uri.parse(target),
                             mode: LaunchMode.externalApplication);
                       },
-                      child: const Text('立即更新'),
+                      child: const Text('今すぐ更新'),
                     ),
                   ),
                 ],

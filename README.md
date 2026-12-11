@@ -19,9 +19,10 @@
 
 ## 本フォークでの変更点
 
-- UI テキストの日本語化（作業中）
-- アプリ名を「雲閣」に変更（作業中）
-- 更新チェックの調整（下記「更新チェックについて」を参照）
+- UI テキストの日本語化（アプリのロケールを日本語に固定）
+- アプリ名を「雲閣」に変更
+- 更新チェックの確認先を本フォークに変更（下記「更新チェックについて」を参照）
+- 投げ銭用 QR コードの表示をやめ、元プロジェクトへのリンクに変更
 - GitHub Actions による APK の自動ビルド
 
 ## 機能
@@ -112,11 +113,12 @@ Secrets が登録されていない場合や PR のビルドでは、debug 署�
 
 ## 更新チェックについて
 
-元のコードは、起動時（`lib/page/index/bottomBar.dart`）と設定画面から、**元リポジトリ**の GitHub Releases を確認します（`lib/util/UpdateChecker.dart`）。
-フォーク版をそのまま使うと、元の作者の新バージョンが出たときに、そちらの APK のインストールを勧めるダイアログが表示されます。
+アプリは起動時（`lib/page/index/bottomBar.dart`）と設定画面から、GitHub Releases に新しいバージョンがないか確認します（`lib/util/UpdateChecker.dart`）。
+本フォークでは、確認先を元リポジトリから**本フォーク**（`Yocchan1513/cloud-pavilion`）の Releases に変更しています。
 
-- 自分のフォークの更新を確認したい場合：`UpdateChecker.dart` の `_latestApi` と `_releasesPage` を自分のリポジトリの URL に書き換えます。
-- 更新チェックが不要な場合：`bottomBar.dart` の `UpdateChecker.check(...)` の呼び出しを削除します。
+- 新しいバージョンを配布するときは、`pubspec.yaml` の `version` を上げてから、`v1.5.1` のような形式のタグで Release を作り、APK を添付します。
+- Release が1つもない間は、起動時の自動確認は何も表示しません。設定画面から手動で確認すると「アップデートを確認できませんでした」と表示されます。
+- 更新チェックが不要な場合は、`bottomBar.dart` の `UpdateChecker.check(...)` の呼び出しを削除します。
 
 なお、更新チェックで送るのは GitHub API への認証なしの GET リクエストだけです。Cloudreve のトークンなどは送信されません。
 

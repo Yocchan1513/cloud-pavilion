@@ -110,7 +110,7 @@ class DownloadForegroundService : Service() {
         val manager = getSystemService(NotificationManager::class.java)
         val channel = NotificationChannel(
             CHANNEL_ID,
-            "下载进度",
+            "ダウンロードの進行状況",
             NotificationManager.IMPORTANCE_LOW
         ).apply { setShowBadge(false) }
         manager.createNotificationChannel(channel)
@@ -131,11 +131,11 @@ class DownloadForegroundService : Service() {
             Intent(this, MainActivity::class.java),
             PendingIntent.FLAG_IMMUTABLE
         )
-        val text = if (file.isEmpty()) "$count 个任务下载中"
-            else "$count 个任务 · ${percent}% · $file"
+        val text = if (file.isEmpty()) "$count件をダウンロード中"
+            else "$count件 · ${percent}% · $file"
         return NotificationCompat.Builder(this, CHANNEL_ID)
             .setSmallIcon(android.R.drawable.stat_sys_download)
-            .setContentTitle("云阁 · 正在下载")
+            .setContentTitle("雲閣 · ダウンロード中")
             .setContentText(text)
             .setOngoing(true)
             .setOnlyAlertOnce(true)
