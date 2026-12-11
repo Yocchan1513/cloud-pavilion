@@ -95,19 +95,19 @@ class _TrashPageState extends State<TrashPage> {
       // 网络 / 业务失败：明确提示，避免「已恢复」但实际未恢复
       if (!mounted) return;
       ScaffoldMessenger.of(context)
-          .showSnackBar(appSnack('恢复失败：${errorText(e, '未知错误')}'));
+          .showSnackBar(appSnack('復元に失敗しました：${errorText(e, '不明なエラー')}'));
       return;
     }
     _load(showLoading: false, useCache: false);
     if (!mounted) return;
     ScaffoldMessenger.of(context)
-        .showSnackBar(appSnack('已恢复「${obj.name}」'));
+        .showSnackBar(appSnack('「${obj.name}」を復元しました'));
   }
 
   /// 彻底删除
   Future<void> _deleteForever(FileItemModel obj) async {
-    final confirmed = await _confirm('彻底删除',
-        '确定永久删除「${obj.name}」吗？此操作不可恢复');
+    final confirmed = await _confirm('完全に削除',
+        '「${obj.name}」を完全に削除しますか？この操作は取り消せません');
     if (confirmed != true) return;
     if (!mounted) return;
     final ok = await deleteWithUnlock(context, [obj.path], skipSoftDelete: true);
@@ -115,14 +115,14 @@ class _TrashPageState extends State<TrashPage> {
     _load(showLoading: false, useCache: false);
     if (!mounted) return;
     ScaffoldMessenger.of(context)
-        .showSnackBar(appSnack('已永久删除「${obj.name}」'));
+        .showSnackBar(appSnack('「${obj.name}」を完全に削除しました'));
   }
 
   /// 一键清空
   Future<void> _emptyTrash() async {
     if (_items.isEmpty) return;
-    final confirmed = await _confirm('清空回收站',
-        '确定永久删除回收站中的全部 ${_items.length} 项吗？此操作不可恢复');
+    final confirmed = await _confirm('ゴミ箱を空にする',
+        'ゴミ箱の${_items.length}件をすべて完全に削除しますか？この操作は取り消せません');
     if (confirmed != true) return;
     if (!mounted) return;
     final ok = await deleteWithUnlock(
@@ -131,7 +131,7 @@ class _TrashPageState extends State<TrashPage> {
     if (!ok || !mounted) return;
     _load(showLoading: false, useCache: false);
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(appSnack('已清空回收站'));
+    ScaffoldMessenger.of(context).showSnackBar(appSnack('ゴミ箱を空にしました'));
   }
 
   Future<bool?> _confirm(String title, String content) {
@@ -154,7 +154,7 @@ class _TrashPageState extends State<TrashPage> {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: pagePad),
             child: PageHeader(
-              title: '回收站',
+              title: 'ゴミ箱',
               secondary: true,
               leading: IconTile(
                 icon: Icons.arrow_back_ios_new,
@@ -168,7 +168,7 @@ class _TrashPageState extends State<TrashPage> {
                   child: Padding(
                     padding: const EdgeInsets.all(10),
                     child: Text(
-                      '清空',
+                      '空にする',
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
@@ -187,14 +187,14 @@ class _TrashPageState extends State<TrashPage> {
             Padding(
               padding: EdgeInsets.fromLTRB(pagePad, 0, pagePad, 6),
               child: SectionHeader(
-                title: '全部文件',
+                title: 'すべてのファイル',
                 count: '${_items.length}',
                 trailing: SortChip(
                   options: const [
-                    SortOption('', '默认排序'),
-                    SortOption('name', '按名称'),
-                    SortOption('size', '按大小'),
-                    SortOption('updated_at', '按删除时间'),
+                    SortOption('', 'デフォルト'),
+                    SortOption('name', '名前順'),
+                    SortOption('size', 'サイズ順'),
+                    SortOption('updated_at', '削除日時順'),
                   ],
                   value: _orderBy,
                   direction: _orderDirection,
@@ -216,8 +216,8 @@ class _TrashPageState extends State<TrashPage> {
                 : _items.isEmpty
                     ? const EmptyState(
                         icon: Icons.delete_outline,
-                        title: '回收站为空',
-                        subtitle: '删除的文件会先进入这里，30 天后自动清除',
+                        title: 'ゴミ箱は空です',
+                        subtitle: '削除したファイルはいったんここに移動し、30日後に自動で消去されます',
                       )
                     : RefreshIndicator(
                         onRefresh: _load,

@@ -81,7 +81,7 @@ mixin FileSelectionMixin<T extends StatefulWidget> on State<T> {
               Expanded(
                 child: ActionItem(
                   icon: Icons.download,
-                  label: '下载',
+                  label: 'ダウンロード',
                   onTap: selected.isEmpty
                       ? null
                       : () => batchDownload(selected.toList()),
@@ -90,7 +90,7 @@ mixin FileSelectionMixin<T extends StatefulWidget> on State<T> {
               Expanded(
                 child: ActionItem(
                   icon: Icons.share,
-                  label: '分享',
+                  label: '共有',
                   onTap: selected.isEmpty
                       ? null
                       : () => batchShare(selected.toList()),
@@ -99,7 +99,7 @@ mixin FileSelectionMixin<T extends StatefulWidget> on State<T> {
               Expanded(
                 child: ActionItem(
                   icon: Icons.delete,
-                  label: '删除',
+                  label: '削除',
                   danger: true,
                   onTap: selected.isEmpty
                       ? null
@@ -109,7 +109,7 @@ mixin FileSelectionMixin<T extends StatefulWidget> on State<T> {
               Expanded(
                 child: ActionItem(
                   icon: Icons.more_horiz,
-                  label: '更多',
+                  label: 'その他',
                   onTap: selected.isEmpty ? null : showMoreActions,
                 ),
               ),
@@ -139,7 +139,7 @@ mixin FileSelectionMixin<T extends StatefulWidget> on State<T> {
               const SheetHandle(),
               const SizedBox(height: 16),
               Text(
-                '更多操作',
+                'その他の操作',
                 style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
@@ -149,7 +149,7 @@ mixin FileSelectionMixin<T extends StatefulWidget> on State<T> {
               ListTile(
                 leading:
                     Icon(Icons.drive_file_rename_outline, color: AppColors.primary),
-                title: const Text('重命名'),
+                title: const Text('名前を変更'),
                 onTap: () {
                   Navigator.pop(ctx);
                   batchRename(selected.toList());
@@ -158,7 +158,7 @@ mixin FileSelectionMixin<T extends StatefulWidget> on State<T> {
               ListTile(
                 leading: Icon(Icons.drive_file_move_outline,
                     color: FileType.IMAGE.fg),
-                title: const Text('移动 / 复制'),
+                title: const Text('移動 / コピー'),
                 onTap: () {
                   Navigator.pop(ctx);
                   batchMove(selected.toList());
@@ -167,13 +167,13 @@ mixin FileSelectionMixin<T extends StatefulWidget> on State<T> {
               ListTile(
                 leading:
                     Icon(Icons.info_outline, color: AppColors.info),
-                title: const Text('详情'),
+                title: const Text('詳細'),
                 onTap: () {
                   Navigator.pop(ctx);
                   if (selected.length != 1) {
                     if (!mounted) return;
                     ScaffoldMessenger.of(context)
-                        .showSnackBar(appSnack('详情仅支持选择单个文件'));
+                        .showSnackBar(appSnack('詳細はファイルを1つだけ選んで表示してください'));
                     return;
                   }
                   final obj = selected.first;
@@ -203,7 +203,7 @@ mixin FileSelectionMixin<T extends StatefulWidget> on State<T> {
         DownloadManager.instance.startDownload(obj.name, url, sourceUri: obj.path);
       } catch (e) {
         failed++;
-        firstError ??= errorText(e, '未知错误');
+        firstError ??= errorText(e, '不明なエラー');
       }
     }
     for (final obj in dirs) {
@@ -211,27 +211,27 @@ mixin FileSelectionMixin<T extends StatefulWidget> on State<T> {
       if (downloader == null) {
         if (!mounted) return;
         ScaffoldMessenger.of(context)
-            .showSnackBar(appSnack('暂不支持下载文件夹'));
+            .showSnackBar(appSnack('フォルダのダウンロードには対応していません'));
         return;
       }
       try {
         await downloader(obj);
       } catch (e) {
         failed++;
-        firstError ??= errorText(e, '未知错误');
+        firstError ??= errorText(e, '不明なエラー');
       }
     }
     exitSelection();
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(appSnack(failed > 0
-        ? '已添加 ${files.length - failed} 个下载任务，$failed 个失败（$firstError）'
-        : '已添加 ${files.length} 个下载任务'));
+        ? '${files.length - failed}件のダウンロードを追加しました（$failed件失敗：$firstError）'
+        : '${files.length}件のダウンロードを追加しました'));
   }
 
   /// 批量删除（进回收站）
   Future<void> batchDelete(List<FileItemModel> items) async {
     final confirmed = await showConfirmDialog(
-        '批量删除', '确定将选中的 ${items.length} 项移入回收站吗？');
+        'まとめて削除', '選択した${items.length}件をゴミ箱に移動しますか？');
     if (confirmed != true) return;
     final uris = items.map((e) => e.path).toList();
     try {
@@ -240,8 +240,8 @@ mixin FileSelectionMixin<T extends StatefulWidget> on State<T> {
       // 文件被占用：像网页版一样提供「强制解锁」入口，解锁后重试删除
       if (!mounted) return;
       final unlock = await showConfirmDialog(
-          '文件被占用',
-          '部分文件正在被使用，无法删除。如果你是文件所有者，可以强制解锁后重试。');
+          'ファイルが使用中です',
+          '使用中のファイルがあるため削除できません。ファイルの所有者であれば、ロックを強制解除してから再度削除できます。');
       if (unlock != true) return;
       try {
         await FileApi.unlockFiles(e.tokens);
@@ -249,7 +249,7 @@ mixin FileSelectionMixin<T extends StatefulWidget> on State<T> {
       } catch (err) {
         if (!mounted) return;
         ScaffoldMessenger.of(context)
-            .showSnackBar(appSnack('删除失败：${errorText(err, '未知错误')}'));
+            .showSnackBar(appSnack('削除に失敗しました：${errorText(err, '不明なエラー')}'));
         return;
       }
       exitSelection();
@@ -259,7 +259,7 @@ mixin FileSelectionMixin<T extends StatefulWidget> on State<T> {
       // 网络错误 / 服务端业务失败：明确提示，避免「静默成功」（提示已删除但实际未删）
       if (!mounted) return;
       ScaffoldMessenger.of(context)
-          .showSnackBar(appSnack('删除失败：${errorText(e, '未知错误')}'));
+          .showSnackBar(appSnack('削除に失敗しました：${errorText(e, '不明なエラー')}'));
       return;
     }
     exitSelection();
@@ -268,7 +268,7 @@ mixin FileSelectionMixin<T extends StatefulWidget> on State<T> {
 
   /// 批量分享（配置项与单个分享一致）
   Future<void> batchShare(List<FileItemModel> items) async {
-    final share = await showShareDialog(context, '${items.length} 个文件');
+    final share = await showShareDialog(context, '${items.length}件のファイル');
     if (share == null) return;
     final siteUrl = await SpUtils.getString('CurrentBaseUrl');
     final links = <String>[];
@@ -286,7 +286,7 @@ mixin FileSelectionMixin<T extends StatefulWidget> on State<T> {
         links.add(ShareApi.buildFullUrl(siteUrl, path));
       } catch (e) {
         failed++;
-        firstError ??= errorText(e, '未知错误');
+        firstError ??= errorText(e, '不明なエラー');
       }
     }
     exitSelection();
@@ -294,12 +294,12 @@ mixin FileSelectionMixin<T extends StatefulWidget> on State<T> {
       await Clipboard.setData(ClipboardData(text: links.first));
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(appSnack(failed > 0
-          ? '已创建 ${links.length} 个分享，$failed 个失败（$firstError），第一个链接已复制'
-          : '已创建 ${links.length} 个分享，第一个链接已复制'));
+          ? '${links.length}件の共有リンクを作成し、1件目をコピーしました（$failed件失敗：$firstError）'
+          : '${links.length}件の共有リンクを作成し、1件目をコピーしました'));
     } else {
       if (!mounted) return;
       ScaffoldMessenger.of(context)
-          .showSnackBar(appSnack('创建分享失败：${firstError ?? '未知错误'}'));
+          .showSnackBar(appSnack('共有リンクを作成できませんでした：${firstError ?? '不明なエラー'}'));
     }
   }
 
@@ -326,14 +326,14 @@ mixin FileSelectionMixin<T extends StatefulWidget> on State<T> {
       // 网络 / 业务失败：明确提示，避免「已移动/复制」但实际未执行
       if (!mounted) return;
       ScaffoldMessenger.of(context)
-          .showSnackBar(appSnack('${result.copy ? '复制' : '移动'}失败：${errorText(e, '未知错误')}'));
+          .showSnackBar(appSnack('${result.copy ? 'コピー' : '移動'}に失敗しました：${errorText(e, '不明なエラー')}'));
       return;
     }
     exitSelection();
     afterAction();
     if (!mounted) return;
     ScaffoldMessenger.of(context)
-        .showSnackBar(appSnack('已${result.copy ? '复制' : '移动'} ${items.length} 项'));
+        .showSnackBar(appSnack('${items.length}件を${result.copy ? 'コピー' : '移動'}しました'));
   }
 
   /// 重命名（仅支持单选）
@@ -341,11 +341,11 @@ mixin FileSelectionMixin<T extends StatefulWidget> on State<T> {
     if (items.length != 1) {
       if (!mounted) return;
       ScaffoldMessenger.of(context)
-          .showSnackBar(appSnack('重命名仅支持选择单个文件'));
+          .showSnackBar(appSnack('名前の変更はファイルを1つだけ選んで行ってください'));
       return;
     }
     final obj = items.first;
-    final name = await showInputDialog('重命名', '新名称', initial: obj.name);
+    final name = await showInputDialog('名前を変更', '新しい名前', initial: obj.name);
     if (name == null || name.isEmpty || name == obj.name) return;
     try {
       await FileApi.renameFile(obj.path, name);
@@ -353,7 +353,7 @@ mixin FileSelectionMixin<T extends StatefulWidget> on State<T> {
       // 网络 / 业务失败：明确提示，避免「已重命名」但实际未执行
       if (!mounted) return;
       ScaffoldMessenger.of(context)
-          .showSnackBar(appSnack('重命名失败：${errorText(e, '未知错误')}'));
+          .showSnackBar(appSnack('名前を変更できませんでした：${errorText(e, '不明なエラー')}'));
       return;
     }
     exitSelection();
@@ -365,10 +365,10 @@ mixin FileSelectionMixin<T extends StatefulWidget> on State<T> {
       {required bool copy}) {
     for (final item in items) {
       if (dst == item.path || dst.startsWith('${item.path}/')) {
-        return '不能将文件移动到自身或其子目录中';
+        return 'フォルダをそれ自身やその中のフォルダには移動できません';
       }
       if (!copy && dst == uriParent(item.path)) {
-        return '目标文件夹与源位置相同';
+        return '移動先が元の場所と同じです';
       }
     }
     return null;

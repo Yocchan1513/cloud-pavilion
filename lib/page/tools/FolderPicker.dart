@@ -19,8 +19,8 @@ class FolderPicker {
     BuildContext context, {
     required String startUri,
     bool allowCopy = true,
-    String title = '移动到',
-    String confirmLabel = '移动到此',
+    String title = '移動先',
+    String confirmLabel = 'ここに移動',
   }) {
     return showDialog<MovePickResult>(
       context: context,
@@ -177,7 +177,7 @@ class _FolderPickerDialogState extends State<_FolderPickerDialog> {
                                 Icon(Icons.folder_off_outlined,
                                     size: 34, color: AppColors.ink3),
                                 const SizedBox(height: 8),
-                                Text('该文件夹下没有子文件夹',
+                                Text('このフォルダにはサブフォルダがありません',
                                     style: TextStyle(
                                         fontSize: 13,
                                         color: AppColors.ink3)),
@@ -234,7 +234,7 @@ class _FolderPickerDialogState extends State<_FolderPickerDialog> {
     return Row(
       children: [
         Text(
-          widget.allowCopy ? (_copy ? '复制到' : widget.title) : widget.title,
+          widget.allowCopy ? (_copy ? 'コピー先' : widget.title) : widget.title,
           style: TextStyle(
             fontSize: 17,
             fontWeight: FontWeight.w700,
@@ -266,8 +266,8 @@ class _FolderPickerDialogState extends State<_FolderPickerDialog> {
       ),
       child: Row(
         children: [
-          _modeBtn('移动', false),
-          _modeBtn('复制', true),
+          _modeBtn('移動', false),
+          _modeBtn('コピー', true),
         ],
       ),
     );
@@ -305,7 +305,7 @@ class _FolderPickerDialogState extends State<_FolderPickerDialog> {
       child: Row(
         children: [
           _crumbChip(
-            label: '我的存储',
+            label: 'マイファイル',
             active: _crumbs.isEmpty,
             onTap: () => _jumpTo(-1),
           ),
@@ -358,7 +358,7 @@ class _FolderPickerDialogState extends State<_FolderPickerDialog> {
           TextButton.icon(
             onPressed: _goUp,
             icon: Icon(Icons.arrow_upward, size: 17, color: AppColors.ink2),
-            label: const Text('上一级'),
+            label: const Text('上の階層へ'),
             style: TextButton.styleFrom(
               foregroundColor: AppColors.ink2,
               visualDensity: VisualDensity.compact,
@@ -381,7 +381,7 @@ class _FolderPickerDialogState extends State<_FolderPickerDialog> {
           ),
           child: Text(
             widget.allowCopy
-                ? (_copy ? '复制到此' : widget.confirmLabel)
+                ? (_copy ? 'ここにコピー' : widget.confirmLabel)
                 : widget.confirmLabel,
           ),
         ),
