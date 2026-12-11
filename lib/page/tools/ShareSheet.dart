@@ -23,7 +23,7 @@ Future<ShareParams?> showShareDialog(BuildContext context, String fileName) {
       return StatefulBuilder(
         builder: (ctx, setState) => AppDialogCard(
           header: Text(
-            '创建分享',
+            '共有リンクを作成',
             style: TextStyle(
               fontSize: 17,
               fontWeight: FontWeight.w700,
@@ -64,27 +64,27 @@ Future<ShareParams?> showShareDialog(BuildContext context, String fileName) {
                 const SizedBox(height: 14),
                 DropdownButtonFormField<int?>(
                   initialValue: null,
-                  decoration: appFieldDecoration('有效期', hint: '永久有效'),
+                  decoration: appFieldDecoration('有効期限', hint: '無期限'),
                   items: const [
-                    DropdownMenuItem<int?>(value: null, child: Text('永久')),
-                    DropdownMenuItem<int?>(value: 86400, child: Text('1 天')),
+                    DropdownMenuItem<int?>(value: null, child: Text('無期限')),
+                    DropdownMenuItem<int?>(value: 86400, child: Text('1日')),
                     DropdownMenuItem<int?>(
-                        value: 604800, child: Text('7 天')),
+                        value: 604800, child: Text('7日')),
                     DropdownMenuItem<int?>(
-                        value: 2592000, child: Text('30 天')),
+                        value: 2592000, child: Text('30日')),
                   ],
                   onChanged: (v) => setState(() => expireSeconds = v),
                 ),
                 const SizedBox(height: 12),
                 TextField(
                   controller: passwordController,
-                  decoration: appFieldDecoration('访问密码', hint: '留空为公开分享'),
+                  decoration: appFieldDecoration('パスワード', hint: '空欄の場合はパスワードなしで共有'),
                 ),
                 const SizedBox(height: 12),
                 Row(
                   children: [
                     Expanded(
-                      child: Text('下载后自动过期',
+                      child: Text('ダウンロード回数で期限切れにする',
                           style: TextStyle(
                               fontSize: 14, color: AppColors.ink)),
                     ),
@@ -100,7 +100,7 @@ Future<ShareParams?> showShareDialog(BuildContext context, String fileName) {
                   TextField(
                     controller: remainController,
                     keyboardType: TextInputType.number,
-                    decoration: appFieldDecoration('下载次数', hint: '达到次数后失效'),
+                    decoration: appFieldDecoration('ダウンロード回数', hint: 'この回数に達すると無効になります'),
                   ),
                 ],
               ],
@@ -108,11 +108,11 @@ Future<ShareParams?> showShareDialog(BuildContext context, String fileName) {
           ),
           actions: [
             AppDialogButton(
-              label: '取消',
+              label: 'キャンセル',
               onPressed: () => Navigator.pop(ctx),
             ),
             AppDialogButton(
-              label: '创建',
+              label: '作成',
               primary: true,
               onPressed: () => Navigator.pop(
                 ctx,
