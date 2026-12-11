@@ -30,6 +30,9 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  # 日本語ロケール（Flutter 標準 UI の日本語化・日本語字形での描画）
+  flutter_localizations:
+    sdk: flutter
   cupertino_icons: ^1.0.2
   # 文件选择（上传）
   file_picker: ^8.0.0
@@ -53,7 +56,8 @@ dependencies:
   # 优美 dialog / 全局 toast
   flutter_smart_dialog: ^4.9.4
   # 时间 / 日期格式化
-  intl: ^0.18.1
+  # flutter_localizations が SDK ごとにバージョンを固定するため any にする
+  intl: any
   # 打开外链（项目地址等）
   url_launcher: ^6.0.10
   # 读取当前应用版本号（更新检查用）

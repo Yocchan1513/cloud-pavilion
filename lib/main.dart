@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:cloudpavilion/config/AppTheme.dart';
 import 'package:cloudpavilion/config/ThemeController.dart';
 import 'package:cloudpavilion/page/index/bottomBar.dart';
@@ -33,7 +34,7 @@ Future<Widget> bootstrap() async {
     builder: () => ReveAudioHandler(),
     config: AudioServiceConfig(
       androidNotificationChannelId: 'com.cloudpavilion.app.audio',
-      androidNotificationChannelName: '音乐播放',
+      androidNotificationChannelName: '音楽再生',
       androidNotificationOngoing: true,
     ),
   )) as ReveAudioHandler;
@@ -78,7 +79,7 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
     // 否则未捕获异常会被 AppExceptionHandle 兜底成「系统错误」toast）
     WidgetsBinding.instance.addPostFrameCallback((_) {
       SystemChrome.setApplicationSwitcherDescription(
-              const ApplicationSwitcherDescription(label: '云阁'))
+              const ApplicationSwitcherDescription(label: '雲閣'))
           .catchError((Object _) {
         // 平台错误忽略，不影响使用
       });
@@ -116,7 +117,15 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
       toastBuilder: (String msg) => CustomToast(msg),
     );
     return MaterialApp(
-      title: '云阁',
+      title: '雲閣',
+      // 日本語ロケールに固定：Flutter 標準の文言を日本語にし、漢字を日本語の字形で描画する
+      locale: const Locale('ja', 'JP'),
+      supportedLocales: const [Locale('ja', 'JP')],
+      localizationsDelegates: const [
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: _mode,
