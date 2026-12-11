@@ -5,7 +5,7 @@ class ShareApi {
   /// 校验响应业务码，非 0 时抛出带服务端提示的异常
   static dynamic _checkData(dynamic result) {
     if (result is Map && result['code'] != 0) {
-      throw Exception(result['msg']?.toString() ?? '请求失败');
+      throw Exception(result['msg']?.toString() ?? 'リクエストに失敗しました');
     }
     return result['data'];
   }
