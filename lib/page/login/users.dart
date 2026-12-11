@@ -45,7 +45,7 @@ class _UsersState extends State<Users> {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: pagePad),
             child: PageHeader(
-              title: '账户管理',
+              title: 'アカウント管理',
               secondary: true,
               leading: IconTile(
                 icon: Icons.close,
@@ -68,8 +68,8 @@ class _UsersState extends State<Users> {
             child: userList.isEmpty
                 ? const EmptyState(
                     icon: Icons.switch_account_outlined,
-                    title: '还没有绑定任何账号',
-                    subtitle: '点击右上角 + 绑定新站点',
+                    title: 'アカウントが登録されていません',
+                    subtitle: '右上の＋からサーバーを追加してください',
                   )
                 : ListView.builder(
                     padding: EdgeInsets.fromLTRB(pagePad, 6, pagePad,
@@ -200,7 +200,7 @@ class _UsersState extends State<Users> {
                     onPressed: () => _deleteAccount(data),
                     icon: Icon(Icons.delete_outline,
                         size: 20, color: AppColors.danger),
-                    tooltip: '删除账号',
+                    tooltip: 'アカウントを削除',
                     constraints:
                         const BoxConstraints(minWidth: 40, minHeight: 40),
                     padding: const EdgeInsets.all(8),
@@ -258,9 +258,9 @@ class _UsersState extends State<Users> {
     final userName = (data['userName'] ?? '').toString();
     final confirmed = await showAppConfirm(
       context: context,
-      title: '删除账号',
-      content: '确定移除「$nickname」的本地登录记录吗？\n删除后再次登录需重新输入密码。',
-      confirmText: '删除',
+      title: 'アカウントを削除',
+      content: '「$nickname」のログイン情報をこの端末から削除しますか？\n削除すると、次回ログイン時にパスワードの入力が必要になります。',
+      confirmText: '削除',
       danger: true,
     );
     if (!confirmed) return;
@@ -287,7 +287,7 @@ class _UsersState extends State<Users> {
       return; // 页面已被导航替换，无需刷新
     }
     if (mounted) getUserList();
-    SmartDialog.showToast('已删除账号');
+    SmartDialog.showToast('アカウントを削除しました');
   }
 
   /// 删除的是当前登录账号时，执行登出收尾并跳回登录页
@@ -319,7 +319,7 @@ class _UsersState extends State<Users> {
             ? Map<String, dynamic>.from(data['token'] as Map)
             : null);
     if (token == null) {
-      SmartDialog.showToast('该账号缺少登录信息，请重新登录');
+      SmartDialog.showToast('このアカウントのログイン情報がありません。もう一度ログインしてください');
       return;
     }
     // 安全校验：若开启指纹保护且设备支持生物识别，
@@ -327,7 +327,7 @@ class _UsersState extends State<Users> {
     if (await SpUtils.getBool('fingerprintGuard', true) &&
         await FingerprintService.isAvailable()) {
       try {
-        final ok = await FingerprintService.verify('验证指纹后切换账号');
+        final ok = await FingerprintService.verify('指紋認証でアカウントを切り替えます');
         if (!ok) return; // 用户取消 / 验证失败，不切换
       } catch (_) {
         return; // 生物识别异常（如无已登记指纹）时放弃切换，避免绕过验证
@@ -383,7 +383,7 @@ class _AccountAvatar extends StatelessWidget {
       ),
       child: Center(
         child: Text(
-          nickname.isEmpty ? '云' : nickname.characters.first,
+          nickname.isEmpty ? '雲' : nickname.characters.first,
           style: const TextStyle(
               color: Colors.white,
               fontSize: 14,

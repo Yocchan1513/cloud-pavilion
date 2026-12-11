@@ -47,7 +47,9 @@ class _AccountState extends State<Account> with AutomaticKeepAliveClientMixin {
     },
     "userName": ""
   };
-  final Uri _url = Uri.parse('https://github.com/Miriy-been/cloud-pavilion');
+  final Uri _url = Uri.parse('https://github.com/Yocchan1513/cloud-pavilion');
+  final Uri _upstreamUrl =
+      Uri.parse('https://github.com/Miriy-been/cloud-pavilion');
   late String _freshTime = "";
   late int _used = 0;
   late int _total = 1;
@@ -72,22 +74,22 @@ class _AccountState extends State<Account> with AutomaticKeepAliveClientMixin {
     if (!mounted) return;
     if (size <= 0) {
       ScaffoldMessenger.of(context)
-          .showSnackBar(appSnack('当前没有可清理的缓存'));
+          .showSnackBar(appSnack('削除できるキャッシュはありません'));
       return;
     }
     final confirmed = await showAppConfirm(
       context: context,
-      title: '清除缓存',
-      content: '将清除 ${formatBytes(size)} 缓存（图片缩略图、已缓存的音乐等），'
-          '清除后下次打开会自动重新加载。确定清除吗？',
-      confirmText: '清除',
+      title: 'キャッシュを削除',
+      content: '${formatBytes(size)} のキャッシュ（画像のサムネイル、保存済みの音楽など）を削除します。'
+          '削除したデータは次に開いたときに自動で再読み込みされます。削除しますか？',
+      confirmText: '削除',
       danger: true,
     );
     if (!confirmed) return;
     final freed = await AppCache.clearAllCache();
     if (!mounted) return;
     ScaffoldMessenger.of(context)
-        .showSnackBar(appSnack('已清除 ${formatBytes(freed)} 缓存'));
+        .showSnackBar(appSnack('${formatBytes(freed)} のキャッシュを削除しました'));
   }
 
   /// 恢复下载路径模式
@@ -128,7 +130,7 @@ class _AccountState extends State<Account> with AutomaticKeepAliveClientMixin {
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: pagePad),
                 child: PageHeader(
-                  title: '我的',
+                  title: 'マイページ',
                   actions: [
                     IconTile(
                       icon: Icons.switch_account_outlined,
@@ -176,72 +178,6 @@ class _AccountState extends State<Account> with AutomaticKeepAliveClientMixin {
     );
   }
 
-  /// 赞赏码内容（置于「支持开发者」折叠面板内）
-  Widget _buildRewardBody() {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(14, 4, 14, 16),
-      child: Column(
-        children: [
-          GestureDetector(
-            onTap: _showRewardPreview,
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(12),
-              child: Image.asset(
-                'images/赞赏码.png',
-                width: 180,
-                height: 180,
-                fit: BoxFit.cover,
-              ),
-            ),
-          ),
-          const SizedBox(height: 10),
-          Text(
-            '如果觉得好用，欢迎扫码支持一下',
-            style: TextStyle(fontSize: 12, color: AppColors.ink3),
-          ),
-        ],
-      ),
-    );
-  }
-
-  /// 赞赏码大图预览
-  void _showRewardPreview() {
-    showDialog<void>(
-      context: context,
-      builder: (ctx) => Dialog(
-        backgroundColor: AppColors.surface,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const SheetHandle(),
-              const SizedBox(height: 12),
-              ClipRRect(
-                borderRadius: BorderRadius.circular(12),
-                child: Image.asset(
-                  'images/赞赏码.png',
-                  width: 280,
-                  height: 280,
-                  fit: BoxFit.cover,
-                ),
-              ),
-              const SizedBox(height: 12),
-              Text(
-                '感谢支持',
-                style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.ink),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
   /// 个人信息区
   Widget _buildProfile(String nickname, String avatar, String siteName) {
     return Row(
@@ -253,7 +189,7 @@ class _AccountState extends State<Account> with AutomaticKeepAliveClientMixin {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                nickname.isEmpty ? '未设置昵称' : nickname,
+                nickname.isEmpty ? 'ニックネーム未設定' : nickname,
                 style: TextStyle(
                   fontSize: 19,
                   fontWeight: FontWeight.w700,
@@ -311,7 +247,7 @@ class _AccountState extends State<Account> with AutomaticKeepAliveClientMixin {
               icon: Icons.shield_outlined,
               iconColor: AppColors.primary,
               iconBg: AppColors.primarySoft,
-              label: '隐私和安全',
+              label: 'プライバシーとセキュリティ',
               onTap: () => Navigator.push(
                 context,
                 MaterialPageRoute(builder: (_) => const SecurityPage()),
@@ -321,14 +257,14 @@ class _AccountState extends State<Account> with AutomaticKeepAliveClientMixin {
               icon: Icons.tune,
               iconColor: FileType.DOC.fg,
               iconBg: FileType.DOC.bg,
-              label: '外观偏好',
+              label: '外観',
               onTap: _showAppearanceSheet,
             ),
             SettingRow(
               icon: Icons.link,
               iconColor: AppColors.primary,
               iconBg: AppColors.primarySoft,
-              label: '我的分享',
+              label: '共有リンク',
               onTap: () => Navigator.push(
                 context,
                 MaterialPageRoute(builder: (_) => const SharesPage()),
@@ -349,7 +285,7 @@ class _AccountState extends State<Account> with AutomaticKeepAliveClientMixin {
               collapsedIconColor: AppColors.ink3,
               leading: _tileIcon(Icons.tune, FileType.DOC.fg, FileType.DOC.bg),
               title: Text(
-                '更多设置',
+                'その他の設定',
                 style: TextStyle(
                     fontSize: 14.5,
                     fontWeight: FontWeight.w500,
@@ -360,21 +296,21 @@ class _AccountState extends State<Account> with AutomaticKeepAliveClientMixin {
                   icon: Icons.forum_outlined,
                   iconColor: AppColors.warning,
                   iconBg: AppColors.warningBg,
-                  label: '项目地址',
+                  label: 'プロジェクトページ',
                   onTap: () => launchUrl(_url),
                 ),
                 SettingRow(
                   icon: Icons.download_outlined,
                   iconColor: FileType.IMAGE.fg,
                   iconBg: FileType.IMAGE.bg,
-                  label: '下载路径',
+                  label: 'ダウンロードの保存先',
                   onTap: _showDownloadPathSheet,
                 ),
                 SettingRow(
                   icon: Icons.system_update_alt,
                   iconColor: AppColors.primary,
                   iconBg: AppColors.primarySoft,
-                  label: '检查更新',
+                  label: 'アップデートを確認',
                   onTap: () =>
                       UpdateChecker.check(manual: true, context: context),
                 ),
@@ -382,7 +318,7 @@ class _AccountState extends State<Account> with AutomaticKeepAliveClientMixin {
                   icon: Icons.cleaning_services_outlined,
                   iconColor: FileType.DOC.fg,
                   iconBg: FileType.DOC.bg,
-                  label: '清除缓存',
+                  label: 'キャッシュを削除',
                   onTap: _clearCache,
                 ),
               ],
@@ -390,26 +326,15 @@ class _AccountState extends State<Account> with AutomaticKeepAliveClientMixin {
           ],
         ),
         const SizedBox(height: 12),
-        // 支持开发者（折叠面板，赞赏码）
+        // 元の作者のリポジトリへのリンク（フォーク版では投げ銭 QR コードの代わりに表示）
         GroupCard(
           children: [
-            ExpansionTile(
-              tilePadding: const EdgeInsets.symmetric(horizontal: 14),
-              childrenPadding: EdgeInsets.zero,
-              shape: const Border(),
-              collapsedShape: const Border(),
-              iconColor: AppColors.ink3,
-              collapsedIconColor: AppColors.ink3,
-              leading: _tileIcon(
-                  Icons.favorite, AppColors.danger, AppColors.dangerBg),
-              title: Text(
-                '支持开发者',
-                style: TextStyle(
-                    fontSize: 14.5,
-                    fontWeight: FontWeight.w500,
-                    color: AppColors.ink),
-              ),
-              children: [_buildRewardBody()],
+            SettingRow(
+              icon: Icons.favorite,
+              iconColor: AppColors.danger,
+              iconBg: AppColors.dangerBg,
+              label: '元のプロジェクト（作者: Miriy-been）',
+              onTap: () => launchUrl(_upstreamUrl),
             ),
           ],
         ),
@@ -449,7 +374,7 @@ class _AccountState extends State<Account> with AutomaticKeepAliveClientMixin {
               const SheetHandle(),
               const SizedBox(height: 16),
               Text(
-                '外观偏好',
+                '外観',
                 style: TextStyle(
                   fontSize: 17,
                   fontWeight: FontWeight.w700,
@@ -458,13 +383,13 @@ class _AccountState extends State<Account> with AutomaticKeepAliveClientMixin {
               ),
               const SizedBox(height: 6),
               Text(
-                '选择界面的显示模式',
+                '画面の表示モードを選択',
                 style: TextStyle(fontSize: 12.5, color: AppColors.ink3),
               ),
               const SizedBox(height: 14),
               _ThemeOption(
                 icon: Icons.light_mode_outlined,
-                label: '浅色',
+                label: 'ライト',
                 selected: ThemeController.mode.value == ThemeMode.light,
                 onTap: () {
                   ThemeController.set(ThemeMode.light);
@@ -473,7 +398,7 @@ class _AccountState extends State<Account> with AutomaticKeepAliveClientMixin {
               ),
               _ThemeOption(
                 icon: Icons.dark_mode_outlined,
-                label: '深色',
+                label: 'ダーク',
                 selected: ThemeController.mode.value == ThemeMode.dark,
                 onTap: () {
                   ThemeController.set(ThemeMode.dark);
@@ -482,7 +407,7 @@ class _AccountState extends State<Account> with AutomaticKeepAliveClientMixin {
               ),
               _ThemeOption(
                 icon: Icons.brightness_auto_outlined,
-                label: '跟随系统',
+                label: 'システム設定に合わせる',
                 selected: ThemeController.mode.value == ThemeMode.system,
                 onTap: () {
                   ThemeController.set(ThemeMode.system);
@@ -515,7 +440,7 @@ class _AccountState extends State<Account> with AutomaticKeepAliveClientMixin {
               const SheetHandle(),
               const SizedBox(height: 16),
               Text(
-                '下载路径',
+                'ダウンロードの保存先',
                 style: TextStyle(
                   fontSize: 17,
                   fontWeight: FontWeight.w700,
@@ -524,14 +449,14 @@ class _AccountState extends State<Account> with AutomaticKeepAliveClientMixin {
               ),
               const SizedBox(height: 6),
               Text(
-                '选择文件下载后的保存位置',
+                'ダウンロードしたファイルの保存場所を選択',
                 style: TextStyle(fontSize: 12.5, color: AppColors.ink3),
               ),
               const SizedBox(height: 14),
               _DownloadOption(
                 icon: Icons.folder_open,
-                title: '系统下载目录',
-                desc: '文件直接保存至系统默认 Download 文件夹',
+                title: '端末の Download フォルダ',
+                desc: '端末標準の Download フォルダに直接保存します',
                 selected: _downloadMode == 'system',
                 onTap: () {
                   setState(() => _downloadMode = 'system');
@@ -541,8 +466,8 @@ class _AccountState extends State<Account> with AutomaticKeepAliveClientMixin {
               ),
               _DownloadOption(
                 icon: Icons.folder_special,
-                title: '应用专属目录',
-                desc: '自动在手机根目录创建 cloudreve 文件夹存放下载文件',
+                title: 'アプリ専用フォルダ',
+                desc: '端末のストレージ直下に cloudreve フォルダを作成して保存します',
                 selected: _downloadMode == 'app',
                 onTap: () async {
                   if (!await _ensureAppDirAccess()) return;
@@ -568,9 +493,9 @@ class _AccountState extends State<Account> with AutomaticKeepAliveClientMixin {
     if (!mounted) return false;
     final go = await showAppConfirm(
       context: context,
-      title: '需要权限',
-      content: '保存到 /storage/emulated/0/cloudreve 需要开启「所有文件访问」权限，是否前往设置开启？',
-      confirmText: '去授权',
+      title: '権限が必要です',
+      content: '/storage/emulated/0/cloudreve に保存するには「すべてのファイルへのアクセス」権限が必要です。設定画面を開きますか？',
+      confirmText: '設定を開く',
     );
     if (go) {
       _downloadsChannel.invokeMethod('openAllFilesAccess');
@@ -583,9 +508,9 @@ class _AccountState extends State<Account> with AutomaticKeepAliveClientMixin {
   Future<void> _confirmLogout() async {
     final confirmed = await showAppConfirm(
       context: context,
-      title: '退出登录',
-      content: '你确认要退出登录吗？\n所有正在运行中的任务，比如上传 / 下载均会停止',
-      confirmText: '退出登录',
+      title: 'ログアウト',
+      content: 'ログアウトしますか？\n実行中のアップロードやダウンロードはすべて停止します',
+      confirmText: 'ログアウト',
       danger: true,
     );
     if (!confirmed) return;
@@ -680,7 +605,7 @@ class _Avatar extends StatelessWidget {
       ),
       child: Center(
         child: Text(
-          nickname.isEmpty ? '云' : nickname.characters.first,
+          nickname.isEmpty ? '雲' : nickname.characters.first,
           style: TextStyle(
             color: Colors.white,
             fontSize: size * 0.36,

@@ -65,11 +65,11 @@ class _SecurityPageState extends State<SecurityPage> {
   /// 重设密码
   Future<void> _changePassword() async {
     if (_newPwd.text.length < 6) {
-      _toast('新密码至少 6 位');
+      _toast('新しいパスワードは6文字以上にしてください');
       return;
     }
     if (_newPwd.text != _confirmPwd.text) {
-      _toast('两次输入的新密码不一致');
+      _toast('新しいパスワードが一致しません');
       return;
     }
     setState(() => _changingPwd = true);
@@ -105,11 +105,11 @@ class _SecurityPageState extends State<SecurityPage> {
       _currentPwd.clear();
       _newPwd.clear();
       _confirmPwd.clear();
-      _toast('密码修改成功，请重新登录');
+      _toast('パスワードを変更しました。もう一度ログインしてください');
       Navigator.pushNamedAndRemoveUntil(context, '/home', (route) => false);
     } catch (e) {
       final msg = e.toString().replaceAll('Exception: ', '');
-      _toast('密码修改失败：$msg');
+      _toast('パスワードの変更に失敗しました：$msg');
     } finally {
       if (mounted) setState(() => _changingPwd = false);
     }
@@ -126,7 +126,7 @@ class _SecurityPageState extends State<SecurityPage> {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: pagePad),
             child: PageHeader(
-              title: '隐私和安全',
+              title: 'プライバシーとセキュリティ',
               secondary: true,
               leading: IconTile(
                 icon: Icons.arrow_back_ios_new,
@@ -156,7 +156,7 @@ class _SecurityPageState extends State<SecurityPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('密码管理',
+        Text('パスワード',
             style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
@@ -166,17 +166,17 @@ class _SecurityPageState extends State<SecurityPage> {
           children: [
             _PasswordField(
               controller: _currentPwd,
-              hint: '当前密码',
+              hint: '現在のパスワード',
               icon: Icons.lock_outline,
             ),
             _PasswordField(
               controller: _newPwd,
-              hint: '新密码（至少 6 位）',
+              hint: '新しいパスワード（6文字以上）',
               icon: Icons.password_rounded,
             ),
             _PasswordField(
               controller: _confirmPwd,
-              hint: '确认新密码',
+              hint: '新しいパスワード（確認）',
               icon: Icons.verified_user_outlined,
             ),
             // 按钮区与输入区用分隔线隔开，留白更舒适
@@ -188,7 +188,7 @@ class _SecurityPageState extends State<SecurityPage> {
               child: SizedBox(
                 width: double.infinity,
                 child: PillButton(
-                  label: _changingPwd ? '保存中…' : '保存新密码',
+                  label: _changingPwd ? '保存中…' : 'パスワードを変更',
                   onPressed: _changingPwd ? null : _changePassword,
                 ),
               ),
@@ -204,7 +204,7 @@ class _SecurityPageState extends State<SecurityPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('指纹保护',
+        Text('指紋認証',
             style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
@@ -232,7 +232,7 @@ class _SecurityPageState extends State<SecurityPage> {
                   ),
                   const SizedBox(width: 12),
                   Expanded(
-                    child: Text('账户切换需指纹验证',
+                    child: Text('アカウント切り替え時に指紋認証',
                         style: TextStyle(
                             fontSize: 14.5,
                             fontWeight: FontWeight.w500,
@@ -253,7 +253,7 @@ class _SecurityPageState extends State<SecurityPage> {
           ],
         ),
         const SizedBox(height: 8),
-        Text('开启后，在「账户管理」中切换账号需先通过指纹验证，防止他人直接代登本机已保存的账号',
+        Text('オンにすると、「アカウント管理」でアカウントを切り替えるときに指紋認証が必要になります。この端末に保存したアカウントを他人に使われるのを防げます',
             style: TextStyle(fontSize: 11.5, color: AppColors.ink3)),
       ],
     );

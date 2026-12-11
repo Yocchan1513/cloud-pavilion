@@ -30,7 +30,7 @@ class Login extends StatefulWidget {
 }
 
 class _LoginState extends State<Login> {
-  var _siteName = '登录';
+  var _siteName = 'ログイン';
 
   TextEditingController _siteAddrController = TextEditingController();
   TextEditingController _emailController = TextEditingController();
@@ -91,7 +91,7 @@ class _LoginState extends State<Login> {
                           Align(
                             alignment: Alignment.centerLeft,
                             child: Text(
-                              '站点地址',
+                              'サーバーURL',
                               style: TextStyle(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w600,
@@ -111,7 +111,7 @@ class _LoginState extends State<Login> {
                           Align(
                             alignment: Alignment.centerLeft,
                             child: Text(
-                              '邮箱',
+                              'メールアドレス',
                               style: TextStyle(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w600,
@@ -122,7 +122,7 @@ class _LoginState extends State<Login> {
                           const SizedBox(height: 10),
                           _LoginField(
                             icon: Icons.email_outlined,
-                            hintText: '用户邮箱',
+                            hintText: 'メールアドレスを入力',
                             controller: _emailController,
                             keyboardType: TextInputType.emailAddress,
                           ),
@@ -131,7 +131,7 @@ class _LoginState extends State<Login> {
                           Align(
                             alignment: Alignment.centerLeft,
                             child: Text(
-                              '密码',
+                              'パスワード',
                               style: TextStyle(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w600,
@@ -142,14 +142,14 @@ class _LoginState extends State<Login> {
                           const SizedBox(height: 10),
                           _LoginField(
                             icon: Icons.lock_outline,
-                            hintText: '登录密码',
+                            hintText: 'パスワードを入力',
                             controller: _passwordController,
                             obscure: true,
                             keyboardType: TextInputType.visiblePassword,
                           ),
                           const SizedBox(height: 18),
                           PillButton(
-                            label: '登录',
+                            label: 'ログイン',
                             onPressed: () => login(context),
                           ),
                           const SizedBox(height: 14),
@@ -157,7 +157,7 @@ class _LoginState extends State<Login> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               GhostButton(
-                                label: '多账号管理',
+                                label: 'アカウント管理',
                                 icon: Icons.switch_account_rounded,
                                 onPressed: () {
                                   Navigator.push(
@@ -197,20 +197,20 @@ class _LoginState extends State<Login> {
 
       // 2. 校验邮箱和密码
       if (_emailController.text.isEmpty) {
-        throw FormatException('邮箱不能为空');
+        throw FormatException('メールアドレスを入力してください');
       }
       if (_passwordController.text.isEmpty) {
-        throw FormatException('密码不能为空');
+        throw FormatException('パスワードを入力してください');
       }
       // 3. 登录（V4 JWT）
       var result = await AuthApi.login(
           _emailController.text, _passwordController.text);
       if (result['code'] == 203) {
-        throw DebugReportException('该站点启用了两步验证，暂不支持');
+        throw DebugReportException('このサーバーは2段階認証が有効になっています。2段階認証には対応していません');
       }
       if (result['code'] != 0) {
         throw DebugReportException(
-            result['msg']?.toString() ?? '邮箱或密码错误');
+            result['msg']?.toString() ?? 'メールアドレスまたはパスワードが違います');
       }
 
       if (!mounted || !context.mounted) return;
@@ -228,7 +228,7 @@ class _LoginState extends State<Login> {
       msg = e.message;
     } else if (e is FormatException) {
       final m = e.message.toString();
-      msg = m.isEmpty ? '输入有误' : m;
+      msg = m.isEmpty ? '入力内容に誤りがあります' : m;
     } else if (e is DioException) {
       final resp = e.response;
       if (resp != null) {
@@ -238,22 +238,22 @@ class _LoginState extends State<Login> {
             body['msg'].toString().isNotEmpty) {
           msg = body['msg'].toString();
         } else {
-          msg = '请求失败 (${resp.statusCode})';
+          msg = 'リクエストに失敗しました (${resp.statusCode})';
         }
       } else {
         switch (e.type) {
           case DioExceptionType.connectionTimeout:
-            msg = '连接超时，请检查网络';
+            msg = '接続がタイムアウトしました。ネットワークを確認してください';
           case DioExceptionType.receiveTimeout:
-            msg = '响应超时，请稍后重试';
+            msg = 'サーバーの応答がタイムアウトしました。しばらくしてから再度お試しください';
           case DioExceptionType.unknown:
-            msg = '网络连接失败，请检查站点地址与网络';
+            msg = '接続できませんでした。サーバーURLとネットワークを確認してください';
           default:
-            msg = '网络请求失败，请重试';
+            msg = '通信に失敗しました。もう一度お試しください';
         }
       }
     } else {
-      msg = '操作失败：$e';
+      msg = '操作に失敗しました：$e';
     }
     ScaffoldMessenger.of(context)
         .showSnackBar(appSnack(msg));
@@ -262,7 +262,7 @@ class _LoginState extends State<Login> {
   /// 校验并保存站点地址，返回去掉末尾斜杠的站点 URL
   Future<String> _prepareSite() async {
     if (!Uri.parse(_siteAddrController.text).isAbsolute) {
-      throw DebugReportException('站点配置错误');
+      throw DebugReportException('サーバーの設定に問題があります');
     }
     String siteUrl = _siteAddrController.text;
     if (siteUrl.endsWith('/')) {

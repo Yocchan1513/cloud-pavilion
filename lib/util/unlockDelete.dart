@@ -24,8 +24,8 @@ Future<bool> deleteWithUnlock(
     if (!context.mounted) return false;
     final unlock = await showAppConfirm(
       context: context,
-      title: '文件被占用',
-      content: '部分文件正在被使用，无法删除。如果你是文件所有者，可以强制解锁后重试。',
+      title: 'ファイルが使用中です',
+      content: '使用中のファイルがあるため削除できません。ファイルの所有者であれば、ロックを強制解除してから再度削除できます。',
     );
     if (unlock != true || !context.mounted) return false;
     try {
@@ -44,5 +44,5 @@ Future<bool> deleteWithUnlock(
 
 /// 删除失败统一提示（网络错误 / 服务端业务失败；全局 toast 不依赖 context）
 void _showDeleteError(Object e) {
-  SmartDialog.showToast('删除失败：${errorText(e, '未知错误')}');
+  SmartDialog.showToast('削除に失敗しました：${errorText(e, '不明なエラー')}');
 }
