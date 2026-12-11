@@ -116,7 +116,7 @@ Secrets が登録されていない場合や PR のビルドでは、debug 署�
 アプリは起動時（`lib/page/index/bottomBar.dart`）と設定画面から、GitHub Releases に新しいバージョンがないか確認します（`lib/util/UpdateChecker.dart`）。
 本フォークでは、確認先を元リポジトリから**本フォーク**（`Yocchan1513/cloud-pavilion`）の Releases に変更しています。
 
-- 新しいバージョンを配布するときは、`pubspec.yaml` の `version` を上げてから、`v1.5.1` のような形式のタグで Release を作り、APK を添付します。
+- 新しいバージョンを配布するときは、`pubspec.yaml` の `version` を上げてから（日本語化版は `1.5.1-jp+2` のように末尾に `-jp` を付けます）、`v1.5.1-jp` のような形式のタグで Release を作り、APK を添付します。
 - Release が1つもない間は、起動時の自動確認は何も表示しません。設定画面から手動で確認すると「アップデートを確認できませんでした」と表示されます。
 - 更新チェックが不要な場合は、`bottomBar.dart` の `UpdateChecker.check(...)` の呼び出しを削除します。
 

@@ -16,7 +16,8 @@ publish_to: "none" # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.5.0+1
+# 日本語化フォーク版は末尾に -jp を付ける（更新チェックは x.y.z 部分だけで比較する）
+version: 1.5.0-jp+1
 
 environment:
   sdk: ">=3.2.0-134.0.dev <4.0.0"
