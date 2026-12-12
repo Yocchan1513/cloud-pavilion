@@ -568,23 +568,25 @@ class _IndexState extends State<Index>
     ];
     for (var i = 0; i < _folderStack.length; i++) {
       final isLast = i == _folderStack.length - 1;
-      segments.add(Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 6),
-        child: Text('›',
-            style: TextStyle(
-                fontSize: 16,
-                height: 1,
-                color: AppColors.ink3.withValues(alpha: 0.7))),
-      ));
+      segments.add(Text('›',
+          style: TextStyle(
+              fontSize: 16,
+              height: 1,
+              color: AppColors.ink3.withValues(alpha: 0.7))));
       segments.add(_BreadcrumbSegment(
         label: _folderStack[i].name,
         active: isLast,
         onTap: isLast ? null : () => _jumpToLevel(i + 1),
       ));
     }
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      child: Row(children: segments),
+    // 各段に左右 10px の余白を入れているため、全体を 10px 左へ寄せて
+    // 文字の左端をタイトルと揃える
+    return Transform.translate(
+      offset: const Offset(-10, 0),
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: Row(children: segments),
+      ),
     );
   }
 
@@ -1292,9 +1294,9 @@ class _BreadcrumbSegment extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        // 所有段（含选中态胶囊）水平内边距一律归零，保证面包屑与
-        // 标题、「全部文件」等统计行保持同一左对齐边距，全页面无错位
-        padding: const EdgeInsets.symmetric(vertical: 5),
+        // 選択中の丸い背景から文字がはみ出さないよう左右にも余白を入れる
+        // （左端の揃えは _buildBreadcrumb 側で全体を左へ寄せて調整）
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
         decoration: active
             ? BoxDecoration(
                 color: AppColors.primarySoft.withValues(alpha: 0.8),
