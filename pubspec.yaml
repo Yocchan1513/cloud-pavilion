@@ -16,7 +16,8 @@ publish_to: "none" # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.5.0+1
+# 日本語化フォーク版は末尾に -jp を付ける（更新チェックは x.y.z 部分だけで比較する）
+version: 1.5.0-jp+1
 
 environment:
   sdk: ">=3.2.0-134.0.dev <4.0.0"
@@ -29,6 +30,9 @@ environment:
 # versions available, run `flutter pub outdated`.
 dependencies:
   flutter:
+    sdk: flutter
+  # 日本語ロケール（Flutter 標準 UI の日本語化・日本語字形での描画）
+  flutter_localizations:
     sdk: flutter
   cupertino_icons: ^1.0.2
   # 文件选择（上传）
@@ -53,7 +57,8 @@ dependencies:
   # 优美 dialog / 全局 toast
   flutter_smart_dialog: ^4.9.4
   # 时间 / 日期格式化
-  intl: ^0.18.1
+  # flutter_localizations が SDK ごとにバージョンを固定するため any にする
+  intl: any
   # 打开外链（项目地址等）
   url_launcher: ^6.0.10
   # 读取当前应用版本号（更新检查用）
@@ -85,9 +90,6 @@ flutter:
   # the material Icons class.
   uses-material-design: true
 
-  # 打包进 App 的资源（仅赞赏码，其余截图仅供 README / GitHub 使用，不进 APK）
-  assets:
-    - images/赞赏码.png
 
 # App 图标源图配置（dart run flutter_launcher_icons 生成各密度图标）
 flutter_launcher_icons:

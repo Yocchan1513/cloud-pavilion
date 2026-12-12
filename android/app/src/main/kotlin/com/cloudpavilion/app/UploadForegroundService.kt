@@ -111,7 +111,7 @@ class UploadForegroundService : Service() {
         val manager = getSystemService(NotificationManager::class.java)
         val channel = NotificationChannel(
             CHANNEL_ID,
-            "上传进度",
+            "アップロードの進行状況",
             NotificationManager.IMPORTANCE_LOW // 低优先级：常驻通知不打扰
         ).apply { setShowBadge(false) }
         manager.createNotificationChannel(channel)
@@ -132,12 +132,12 @@ class UploadForegroundService : Service() {
             Intent(this, MainActivity::class.java),
             PendingIntent.FLAG_IMMUTABLE
         )
-        val text = if (file.isEmpty()) "$count 个任务上传中"
-            else "$count 个任务 · ${percent}% · $file"
+        val text = if (file.isEmpty()) "${count}件をアップロード中"
+            else "${count}件 · ${percent}% · $file"
         // 未授予通知权限（Android 13+）时不显示进度，但前台服务仍保持进程
         return NotificationCompat.Builder(this, CHANNEL_ID)
             .setSmallIcon(android.R.drawable.stat_sys_upload)
-            .setContentTitle("云阁 · 正在上传")
+            .setContentTitle("雲閣 · アップロード中")
             .setContentText(text)
             .setOngoing(true)
             .setOnlyAlertOnce(true)

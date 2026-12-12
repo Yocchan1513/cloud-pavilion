@@ -35,7 +35,7 @@ class AppExceptionHandle {
       WidgetsFlutterBinding.ensureInitialized();
       final app = await buildApp();
       runApp(app);
-    }, (error, stack) => {catchError(error, stack)});
+    }, (error, stack) => catchError(error, stack));
   }
 
   ///对搜集的 异常进行处理  上报等等
@@ -51,15 +51,15 @@ class AppExceptionHandle {
       SpUtils.setBool('isLogin', false);
       AuthState.isLoggedIn.value = false;
       TokenAutoRefresh.instance.stop();
-      SmartDialog.showToast("登录已过期,请重新登录");
+      SmartDialog.showToast("ログインの有効期限が切れました。もう一度ログインしてください");
     } else if (error is DioException) {
       // 统一走 errorText：与各页面局部提示使用同一套文案与中文化规则
-      SmartDialog.showToast(errorText(error, '请求失败'));
+      SmartDialog.showToast(errorText(error, 'リクエストに失敗しました'));
     } else if (error is BusinessException) {
-      SmartDialog.showToast(errorText(error, '请求失败'));
+      SmartDialog.showToast(errorText(error, 'リクエストに失敗しました'));
     } else {
       // 未知异常：不向用户抛技术细节，但仍打印栈便于排查
-      SmartDialog.showToast(errorText(error, '系统错误'));
+      SmartDialog.showToast(errorText(error, 'システムエラーが発生しました'));
       debugPrint(stack.toString());
     }
   }

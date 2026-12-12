@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:cloudpavilion/config/AppTheme.dart';
 import 'package:cloudpavilion/config/ThemeController.dart';
 import 'package:cloudpavilion/page/index/bottomBar.dart';
@@ -29,14 +30,14 @@ void main() {
 Future<Widget> bootstrap() async {
   // 音频后台播放：注册系统媒体通知栏（Android 前台服务 / iOS 后台音频），
   // 通知栏按钮由 ReveAudioHandler 自定义（仅上一曲/播放暂停/下一曲）
-  ReveAudioHandler.instance = (await AudioService.init(
+  ReveAudioHandler.instance = await AudioService.init(
     builder: () => ReveAudioHandler(),
     config: AudioServiceConfig(
       androidNotificationChannelId: 'com.cloudpavilion.app.audio',
-      androidNotificationChannelName: '音乐播放',
+      androidNotificationChannelName: '音楽再生',
       androidNotificationOngoing: true,
     ),
-  )) as ReveAudioHandler;
+  );
   var isLogin = await SpUtils.getBool("isLogin");
   // 同步初始登录态到全局守卫（未登录进登录页，已登录进主界面）
   AuthState.isLoggedIn.value = isLogin;
@@ -78,7 +79,7 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
     // 否则未捕获异常会被 AppExceptionHandle 兜底成「系统错误」toast）
     WidgetsBinding.instance.addPostFrameCallback((_) {
       SystemChrome.setApplicationSwitcherDescription(
-              const ApplicationSwitcherDescription(label: '云阁'))
+              const ApplicationSwitcherDescription(label: '雲閣'))
           .catchError((Object _) {
         // 平台错误忽略，不影响使用
       });
@@ -116,7 +117,15 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
       toastBuilder: (String msg) => CustomToast(msg),
     );
     return MaterialApp(
-      title: '云阁',
+      title: '雲閣',
+      // 日本語ロケールに固定：Flutter 標準の文言を日本語にし、漢字を日本語の字形で描画する
+      locale: const Locale('ja', 'JP'),
+      supportedLocales: const [Locale('ja', 'JP')],
+      localizationsDelegates: const [
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: _mode,

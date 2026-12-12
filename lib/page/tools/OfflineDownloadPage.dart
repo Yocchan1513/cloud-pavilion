@@ -68,7 +68,7 @@ class _OfflineDownloadPageState extends State<OfflineDownloadPage> {
       setState(() => _loading = false);
       if (first) {
         ScaffoldMessenger.of(context)
-            .showSnackBar(appSnack('加载失败，请下拉刷新重试'));
+            .showSnackBar(appSnack('読み込みに失敗しました。下に引っ張って更新してください'));
       }
     }
     _schedulePoll();
@@ -96,9 +96,9 @@ class _OfflineDownloadPageState extends State<OfflineDownloadPage> {
   Future<void> _cancel(RemoteDownloadTaskModel task) async {
     final ok = await showAppConfirm(
       context: context,
-      title: '取消下载',
-      content: '确定取消「${task.displayName}」的离线下载吗？',
-      confirmText: '取消下载',
+      title: 'ダウンロードをキャンセル',
+      content: '「${task.displayName}」のオフラインダウンロードをキャンセルしますか？',
+      confirmText: 'キャンセルする',
       danger: true,
     );
     if (!ok || !mounted) return;
@@ -106,11 +106,11 @@ class _OfflineDownloadPageState extends State<OfflineDownloadPage> {
       await WorkflowApi.cancelRemoteDownload(task.id);
       if (!mounted) return;
       ScaffoldMessenger.of(context)
-          .showSnackBar(appSnack('已取消「${task.displayName}」'));
+          .showSnackBar(appSnack('「${task.displayName}」をキャンセルしました'));
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context)
-          .showSnackBar(appSnack('取消失败：${errorText(e, '请稍后重试')}'));
+          .showSnackBar(appSnack('キャンセルに失敗しました：${errorText(e, 'しばらくしてから再度お試しください')}'));
     }
     _load();
   }
@@ -132,7 +132,7 @@ class _OfflineDownloadPageState extends State<OfflineDownloadPage> {
                 compact: true,
                 onTap: () => Navigator.pop(context),
               ),
-              title: '离线下载',
+              title: 'オフラインダウンロード',
               secondary: true,
               actions: [
                 IconTile(icon: Icons.add_link, onTap: _create),
@@ -163,8 +163,8 @@ class _OfflineDownloadPageState extends State<OfflineDownloadPage> {
                     SizedBox(height: 60),
                     EmptyState(
                       icon: Icons.download_for_offline_outlined,
-                      title: '暂无离线下载任务',
-                      subtitle: '点击右上角「新建」按钮，粘贴链接即可下载到云盘',
+                      title: 'オフラインダウンロードはありません',
+                      subtitle: '右上のリンクボタンからリンクを貼り付けると、クラウドに直接ダウンロードできます',
                     ),
                   ],
                 )
@@ -174,7 +174,7 @@ class _OfflineDownloadPageState extends State<OfflineDownloadPage> {
                   children: [
                     if (_active.isNotEmpty) ...[
                       SectionHeader(
-                        title: '进行中',
+                        title: '実行中',
                         count: '${_active.length}',
                       ),
                       const SizedBox(height: 2),
@@ -185,7 +185,7 @@ class _OfflineDownloadPageState extends State<OfflineDownloadPage> {
                       const SizedBox(height: 14),
                     if (_finished.isNotEmpty) ...[
                       SectionHeader(
-                        title: '已完成',
+                        title: '完了',
                         count: '${_finished.length}',
                       ),
                       const SizedBox(height: 2),
@@ -336,10 +336,10 @@ class _FinishedRow extends StatelessWidget {
                 const SizedBox(height: 4),
                 Text(
                   canceled
-                      ? '已取消'
+                      ? 'キャンセル済み'
                       : ok
-                          ? '已完成 · ${formatBytes(task.total)}'
-                          : '失败：${task.failReason}',
+                          ? '完了 · ${formatBytes(task.total)}'
+                          : '失敗：${task.failReason}',
                   style: TextStyle(fontSize: 12, color: color),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -401,7 +401,7 @@ Future<bool> showCreateRemoteDownloadDialog(
 
 /// 离线下载 URI → 可读路径（根目录显示「我的存储」）
 String _friendlyPath(String uri) {
-  if (uri == FileApi.myRootUri) return '我的存储';
+  if (uri == FileApi.myRootUri) return 'マイファイル';
   const prefix = '${FileApi.myRootUri}/';
   final sub = uri.startsWith(prefix) ? uri.substring(prefix.length) : uri;
   return sub.split('/').map(Uri.decodeComponent).join(' / ');
@@ -441,8 +441,8 @@ class _CreateRemoteDownloadDialogState
       context,
       startUri: _dst,
       allowCopy: false,
-      title: '下载到',
-      confirmLabel: '选择此目录',
+      title: 'ダウンロード先',
+      confirmLabel: 'このフォルダを選択',
     );
     if (pick != null && mounted) setState(() => _dst = pick.uri);
   }
@@ -455,7 +455,7 @@ class _CreateRemoteDownloadDialogState
         .toList();
     if (urls.isEmpty) {
       ScaffoldMessenger.of(context)
-          .showSnackBar(appSnack('请输入至少一个下载链接'));
+          .showSnackBar(appSnack('ダウンロードするリンクを1つ以上入力してください'));
       return;
     }
     setState(() => _creating = true);
@@ -466,8 +466,8 @@ class _CreateRemoteDownloadDialogState
       final messenger = ScaffoldMessenger.of(context);
       Navigator.pop(context, true);
       messenger.showSnackBar(appSnack(urls.length > 1
-          ? '已添加 ${urls.length} 个离线下载任务，后台处理中，完成后将通知你'
-          : '已创建离线下载任务，后台处理中，完成后将通知你'));
+          ? '${urls.length}件のオフラインダウンロードを追加しました。完了したらお知らせします'
+          : 'オフラインダウンロードを追加しました。完了したらお知らせします'));
       // 跟踪任务：完成 / 失败时全局 toast 通知（带任务名，便于区分）
       for (final t in tasks) {
         final m = t is Map ? t : const <String, dynamic>{};
@@ -476,7 +476,7 @@ class _CreateRemoteDownloadDialogState
           final name = RemoteDownloadTaskModel.fromJson(
             Map<String, dynamic>.from(m),
           ).displayName;
-          WorkflowTaskManager.instance.track(id, '离线下载「$name」');
+          WorkflowTaskManager.instance.track(id, 'オフラインダウンロード「$name」');
         }
       }
       // 新文件出现在目标目录，失效列表缓存
@@ -485,7 +485,7 @@ class _CreateRemoteDownloadDialogState
       if (!mounted) return;
       setState(() => _creating = false);
       ScaffoldMessenger.of(context)
-          .showSnackBar(appSnack('创建失败：${errorText(e, '请稍后重试')}'));
+          .showSnackBar(appSnack('追加できませんでした：${errorText(e, 'しばらくしてから再度お試しください')}'));
     }
   }
 
@@ -496,7 +496,7 @@ class _CreateRemoteDownloadDialogState
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            '新建离线下载',
+            'オフラインダウンロードを追加',
             style: TextStyle(
                 fontSize: 17,
                 fontWeight: FontWeight.w700,
@@ -504,7 +504,7 @@ class _CreateRemoteDownloadDialogState
           ),
           const SizedBox(height: 5),
           Text(
-            '服务器后台下载链接到云盘，支持 http / 磁力 / BT 等',
+            'サーバーがリンク先をクラウドに直接ダウンロードします。HTTP / マグネットリンク / BitTorrent などに対応しています',
             style: TextStyle(fontSize: 12.5, color: AppColors.ink3),
           ),
         ],
@@ -518,8 +518,8 @@ class _CreateRemoteDownloadDialogState
             maxLines: 4,
             minLines: 3,
             decoration: appFieldDecoration(
-              '下载链接',
-              hint: '输入下载链接，每行一个',
+              'ダウンロードするリンク',
+              hint: 'リンクを1行に1つずつ入力',
             ),
           ),
           const SizedBox(height: 12),
@@ -549,7 +549,7 @@ class _CreateRemoteDownloadDialogState
                     ),
                   ),
                   Text(
-                    '更换',
+                    '変更',
                     style: TextStyle(
                         fontSize: 12.5,
                         color: AppColors.primary,
@@ -563,11 +563,11 @@ class _CreateRemoteDownloadDialogState
       ),
       actions: [
         AppDialogButton(
-          label: '取消',
+          label: 'キャンセル',
           onPressed: () => Navigator.pop(context),
         ),
         AppDialogButton(
-          label: '创建',
+          label: '追加',
           primary: true,
           onPressed: _creating ? null : _submit,
         ),

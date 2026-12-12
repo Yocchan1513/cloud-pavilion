@@ -1,95 +1,150 @@
 <div align="center">
 
-# ☁️ 云阁 CloudPavilion
+# ☁️ 雲閣（CloudPavilion 日本語化フォーク）
 
-基于 **CloudReve V4 API** 的自托管云存储客户端，使用 Flutter 构建。
+**CloudReve V4 API** に対応したセルフホスト型クラウドストレージのクライアントアプリ（Flutter製）を、日本語化した個人利用向けフォークです。
 
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![platform](https://img.shields.io/badge/platform-Android-green.svg)]()
 
 </div>
 
-云阁是 CloudReve 的第三方移动客户端，支持浏览、预览、播放、传输云端文件，
-兼容标准认证头与自定义认证头的 Cloudreve 站点，多站点 / 多账号自由切换。
+## 元プロジェクトとクレジット
 
-## 功能特性
+このリポジトリは [Miriy-been/cloud-pavilion](https://github.com/Miriy-been/cloud-pavilion)（云阁 CloudPavilion）のフォークです。
+アプリの設計と実装は、すべて元の作者 **Miriy-been** さんによるものです。優れたクライアントを公開してくださったことに、心から感謝と敬意を表します。
 
-- **文件管理**：目录浏览（列表 / 网格）、排序、面包屑导航、文件详情
-- **批量操作**：多选下载、分享、删除、重命名、移动 / 复制
-- **分类视图**：图片 / 视频 / 音乐 / 文档 四类快捷筛选
-- **在线预览**：图片、视频、音频、文档在线预览
-- **音乐播放**：后台播放、系统媒体通知栏控制、循环模式、封面缓存
-- **传输管理**：上传 / 下载后台任务，失败可重试（中断任务重启后标记为失败）
-- **回收站**：软删除、恢复、彻底删除、一键清空
-- **我的分享**：创建 / 编辑 / 删除分享链接，复制分享地址
-- **登录安全**：密码登录、指纹登录、多账号管理、token 自动续期
-- **隐私安全**：修改密码、指纹登录账号管理
-- **体验细节**：深色 / 浅色主题、缓存自动清理、版本更新检查
+- ライセンスは元リポジトリの [MIT License](LICENSE)（Copyright (c) 2026 Miriy-been）を変更せずにそのまま引き継いでいます。
+- 本フォークは元の作者の公式版ではありません。本フォークに関するお問い合わせは、元の作者ではなく本リポジトリの Issue へお願いします。
 
-## 界面预览
+## 本フォークでの変更点
 
-| 存储页                       | 分类页                       | 传输页                       |
-| ---------------------------- | ---------------------------- | ---------------------------- |
-| ![存储页](images/存储页.jpg) | ![分类页](images/分类页.jpg) | ![传输页](images/传输页.jpg) |
+- UI テキストの日本語化（アプリのロケールを日本語に固定）
+- アプリ名を「雲閣」に変更
+- 更新チェックの確認先を本フォークに変更（下記「更新チェックについて」を参照）
+- 投げ銭用 QR コードの表示をやめ、元プロジェクトへのリンクに変更
+- GitHub Actions による APK の自動ビルド
 
-| 登录页                       | 用户页                       | 账户管理                         |
-| ---------------------------- | ---------------------------- | -------------------------------- |
-| ![登录页](images/登录页.jpg) | ![用户页](images/用户页.jpg) | ![账户管理](images/账户管理.jpg) |
+## 機能
 
-| 图片预览                             | 音乐播放器                           |
-| ------------------------------------ | ------------------------------------ |
-| ![图片预览](images/图片预览效果.jpg) | ![音乐播放器](images/音乐播放器.jpg) |
+- **ファイル管理**：フォルダの閲覧（リスト / グリッド）、並べ替え、パンくずナビゲーション、ファイル詳細
+- **一括操作**：複数選択してのダウンロード、共有、削除、名前変更、移動 / コピー
+- **カテゴリ表示**：画像 / 動画 / 音楽 / ドキュメントの絞り込み
+- **プレビュー**：画像、動画、音声、ドキュメントのオンラインプレビュー
+- **音楽再生**：バックグラウンド再生、通知領域での操作、リピート、ジャケット画像のキャッシュ
+- **転送管理**：アップロード / ダウンロードのバックグラウンド実行、一時停止・再開、失敗時の再試行
+- **ゴミ箱**：復元、完全削除、まとめて空にする
+- **共有リンク**：作成 / 編集 / 削除、URL のコピー
+- **ログイン**：パスワード / 指紋認証、複数アカウントの切り替え、トークンの自動更新
+- **その他**：ダーク / ライトテーマ、キャッシュの自動削除
 
-## 技术栈
+## スクリーンショット（元版・中国語 UI）
 
-- **框架**：Flutter / Dart
-- **后端**：CloudReve V4 API（需自建 Cloudreve 服务）
-- **音频**：just_audio + audio_service（后台音乐播放与媒体通知栏）
-- **缓存**：flutter_cache_manager（缩略图 / 封面磁盘缓存）
-- **安全**：flutter_secure_storage（凭据加密存储）、local_auth（生物识别登录）
-- **网络**：dio（统一请求拦截、token 自动刷新）
+| ストレージ | カテゴリ | 転送 |
+| --- | --- | --- |
+| ![](images/存储页.jpg) | ![](images/分类页.jpg) | ![](images/传输页.jpg) |
 
-## 环境要求
+| ログイン | ユーザー | アカウント管理 |
+| --- | --- | --- |
+| ![](images/登录页.jpg) | ![](images/用户页.jpg) | ![](images/账户管理.jpg) |
 
-- Flutter 3.16+ / Dart 3.2+
-- Android 7.0（API 24）及以上
-- 自建的 Cloudreve 站点（V4 版本）
+| 画像プレビュー | 音楽プレーヤー |
+| --- | --- |
+| ![](images/图片预览效果.jpg) | ![](images/音乐播放器.jpg) |
 
-## 快速开始
+## 技術スタック
+
+- Flutter / Dart
+- dio（リクエストのインターセプト、トークンの自動更新）
+- just_audio + audio_service（バックグラウンド再生）
+- flutter_cache_manager（サムネイル / ジャケット画像のキャッシュ）
+- flutter_secure_storage（認証情報の暗号化保存）、local_auth（生体認証）
+
+## 動作環境
+
+- Flutter 3.44 系（CI は 3.44.9 で固定。3.47 以降は Gradle / Android Gradle Plugin の更新が必要）
+- Android 7.0（API 24）以上
+- Cloudreve V4 のサーバー（自分で用意したもの）
+
+## ビルド方法（ローカル）
 
 ```bash
-git clone https://github.com/Miriy-been/cloud-pavilion.git
+git clone https://github.com/Yocchan1513/cloud-pavilion.git
 cd cloud-pavilion
 flutter pub get
-flutter run
+flutter build apk --release   # 出力先: build/app/outputs/flutter-apk/
 ```
 
-在登录页输入站点地址、邮箱与密码即可使用；也可通过「多账号管理」在多个站点 / 账号间快速切换。
+`android/key.properties` がない場合は debug 署名でビルドされます。正式な署名を使う場合は、次の内容で作成してください（**このファイルはコミットしないでください**）。
 
-## 构建
+```properties
+storeFile=upload-keystore.jks   # android/ からの相対パス
+storePassword=********
+keyAlias=upload
+keyPassword=********
+```
 
+## GitHub Actions による自動ビルド
+
+`.github/workflows/android-apk.yml` が、main への push、`v*` タグ、PR、手動実行のタイミングで APK をビルドします。
+ビルドした APK は、各実行の **Artifacts** からダウンロードできます（30 日間保持）。
+
+正式な署名付きの APK にするには、リポジトリの Settings → Secrets and variables → Actions に次の値を登録します。
+
+| Secret | 内容 |
+| --- | --- |
+| `ANDROID_KEYSTORE_BASE64` | キーストアを Base64 にした文字列 |
+| `ANDROID_KEYSTORE_PASSWORD` | キーストアのパスワード |
+| `ANDROID_KEY_ALIAS` | 鍵のエイリアス |
+| `ANDROID_KEY_PASSWORD` | 鍵のパスワード |
+
+Base64 文字列は次のように作れます。
+
+```powershell
+# Windows (PowerShell): クリップボードにコピー
+[Convert]::ToBase64String([IO.File]::ReadAllBytes("upload-keystore.jks")) | Set-Clipboard
+```
 ```bash
-flutter build apk --release
+# macOS / Linux
+base64 -w0 upload-keystore.jks   # macOS では: base64 -i upload-keystore.jks
 ```
 
-APK 输出于 `build/app/outputs/flutter-apk/`。
+Secrets が登録されていない場合や PR のビルドでは、debug 署名の APK（Artifact 名に `debug-signed` と付きます）が作られます。debug 署名の鍵はビルドのたびに変わるため、上書きインストールによるアップデートはできません。
 
-## 更新与发布
+## 更新チェックについて
 
-新版本通过 GitHub Releases 分发，用户可直接从 Releases 页面下载最新版本的 APK 文件。
+アプリは起動時（`lib/page/index/bottomBar.dart`）と設定画面から、GitHub Releases に新しいバージョンがないか確認します（`lib/util/UpdateChecker.dart`）。
+本フォークでは、確認先を元リポジトリから**本フォーク**（`Yocchan1513/cloud-pavilion`）の Releases に変更しています。
 
-## 已知限制
+- 新しいバージョンを配布するときは、`pubspec.yaml` の `version` を上げてから（日本語化版は `1.5.1-jp+2` のように末尾に `-jp` を付けます）、`v1.5.1-jp` のような形式のタグで Release を作り、APK を添付します。
+- Release が1つもない間は、起動時の自動確認は何も表示しません。設定画面から手動で確認すると「アップデートを確認できませんでした」と表示されます。
+- 更新チェックが不要な場合は、`bottomBar.dart` の `UpdateChecker.check(...)` の呼び出しを削除します。
 
-- 登录页暂不支持两步验证（2FA）
-- 在线预览支持的文件类型有限
+なお、更新チェックで送るのは GitHub API への認証なしの GET リクエストだけです。Cloudreve のトークンなどは送信されません。
 
-## 免责声明
+## コミットしてはいけないもの
 
-- 本项目为 CloudReve 的**第三方客户端**，与 CloudReve 官方无任何关联，也不代表 CloudReve 官方的立场。
-- 部分界面素材、图标、示例图片等可能来源于网络，版权归原作者所有；本项目仅用于学习交流，不用于任何商业用途。
-- 如相关素材涉及侵权，请联系 [2126925013@qq.com](mailto:2126925013@qq.com)，我们将在核实后第一时间处理。
-- 使用本项目连接任何站点所产生的数据与后果，由使用者自行承担；请遵守所连接站点的服务条款与当地法律法规。
+公開リポジトリには、次のものを**絶対にコミットしないでください**。
 
-## 开源协议
+- 署名鍵とその関連ファイル：`*.jks` / `*.keystore` / `android/key.properties` / Base64 にした鍵
+- `android/local.properties`（ローカル環境のパス）
+- 自分のサーバーの URL、アカウント、パスワード、トークン（スクリーンショットや Issue に写り込むのも避けてください）
+- `.env` などの環境変数ファイル
 
-[MIT](LICENSE)
+サーバーの URL や認証情報は、アプリ内のログイン画面で入力します。端末内の安全な領域に保存されるため、ソースコードに書き込む必要はありません。
+鍵などは `.gitignore` で除外していますが、`git add` の前に `git status` で確認する習慣をつけてください。
+
+## 既知の制限
+
+- ログイン画面は二段階認証（2FA）に未対応
+- オンラインプレビューに対応するファイル形式は限られています
+
+## 免責事項
+
+- 本アプリは CloudReve の**非公式**クライアントです。CloudReve 公式とは関係ありません。
+- 本アプリを使って任意のサーバーに接続したことで生じたデータや結果については、利用者が自分で責任を負うものとします。接続先のサービス規約と法令を守って利用してください。
+- 元プロジェクトの免責事項は [元リポジトリの README](https://github.com/Miriy-been/cloud-pavilion#readme) を参照してください。
+
+## ライセンス
+
+[MIT License](LICENSE)。元の作者 Miriy-been による著作権表示を、そのまま残しています。

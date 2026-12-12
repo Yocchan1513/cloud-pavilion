@@ -139,7 +139,7 @@ class _SearchPageState extends State<SearchPage> {
                       style: TextStyle(
                           fontSize: 14.5, color: AppColors.ink),
                       decoration: InputDecoration(
-                        hintText: '搜索文件名',
+                        hintText: 'ファイル名で検索',
                         hintStyle: TextStyle(color: AppColors.ink3),
                         border: InputBorder.none,
                         prefixIcon: Icon(Icons.search,
@@ -156,7 +156,7 @@ class _SearchPageState extends State<SearchPage> {
                     textStyle: const TextStyle(
                         fontSize: 14, fontWeight: FontWeight.w600),
                   ),
-                  child: const Text('取消'),
+                  child: const Text('キャンセル'),
                 ),
               ],
             ),
@@ -177,15 +177,15 @@ class _SearchPageState extends State<SearchPage> {
       if (_recents.isEmpty) {
         return const EmptyState(
           icon: Icons.search,
-          title: '输入关键词搜索文件',
-          subtitle: '支持搜索当前站点下的所有文件',
+          title: 'キーワードを入力してファイルを検索',
+          subtitle: 'このサーバー上のすべてのファイルを検索できます',
         );
       }
       return ListView(
         padding: EdgeInsets.fromLTRB(pagePad, 16, pagePad,
             MediaQuery.of(context).padding.bottom + 16),
         children: [
-          const SectionHeader(title: '最近搜索'),
+          const SectionHeader(title: '最近の検索'),
           const SizedBox(height: 12),
           Wrap(
             spacing: 8,
@@ -216,8 +216,8 @@ class _SearchPageState extends State<SearchPage> {
     if (_results.isEmpty) {
       return const EmptyState(
         icon: Icons.search_off,
-        title: '未找到匹配的文件',
-        subtitle: '换个关键词试试',
+        title: '一致するファイルが見つかりません',
+        subtitle: '別のキーワードで試してください',
       );
     }
     return NotificationListener<ScrollNotification>(
@@ -248,7 +248,7 @@ class _SearchPageState extends State<SearchPage> {
         return FileRow(
           type: obj.type,
           name: obj.name,
-          meta: obj.isDir ? '文件夹' : formatBytes(obj.size),
+          meta: obj.isDir ? 'フォルダ' : formatBytes(obj.size),
           onTap: () {
             if (obj.isDir) return;
             if (FileType.isAudio(obj.type, obj.name)) {

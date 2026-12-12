@@ -154,12 +154,12 @@ class _PreviewPageState extends State<PreviewPage> {
     try {
       await FileApi.updateFileContent(_current.path, _editController.text);
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(appSnack('已保存'));
+      ScaffoldMessenger.of(context).showSnackBar(appSnack('保存しました'));
       _exitEdit();
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context)
-          .showSnackBar(appSnack('保存失败：$e'));
+          .showSnackBar(appSnack('保存に失敗しました：$e'));
     }
   }
 
@@ -170,11 +170,11 @@ class _PreviewPageState extends State<PreviewPage> {
       DownloadManager.instance.startDownload(_current.name, url, sourceUri: _current.path);
       if (!mounted) return;
       ScaffoldMessenger.of(context)
-          .showSnackBar(appSnack('开始下载 ${_current.name}'));
+          .showSnackBar(appSnack('${_current.name} のダウンロードを開始しました'));
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context)
-          .showSnackBar(appSnack('下载失败：$e'));
+          .showSnackBar(appSnack('ダウンロードに失敗しました：$e'));
     }
   }
 
@@ -195,11 +195,11 @@ class _PreviewPageState extends State<PreviewPage> {
       await Clipboard.setData(ClipboardData(text: fullUrl));
       if (!mounted) return;
       ScaffoldMessenger.of(context)
-          .showSnackBar(appSnack('分享链接已复制：$fullUrl'));
+          .showSnackBar(appSnack('共有リンクをコピーしました：$fullUrl'));
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context)
-          .showSnackBar(appSnack('创建分享失败：$e'));
+          .showSnackBar(appSnack('共有リンクを作成できませんでした：$e'));
     }
   }
 
@@ -207,8 +207,8 @@ class _PreviewPageState extends State<PreviewPage> {
   Future<void> _deleteCurrent() async {
     final confirmed = await showAppConfirm(
       context: context,
-      title: '删除',
-      content: '确定将「${_current.name}」移入回收站吗？',
+      title: '削除',
+      content: '「${_current.name}」をゴミ箱に移動しますか？',
       danger: true,
     );
     if (!confirmed || !mounted) return;
@@ -221,7 +221,7 @@ class _PreviewPageState extends State<PreviewPage> {
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context)
-          .showSnackBar(appSnack('删除失败：$e'));
+          .showSnackBar(appSnack('削除に失敗しました：$e'));
     }
   }
 
@@ -253,7 +253,7 @@ class _PreviewPageState extends State<PreviewPage> {
                 const SizedBox(height: 6),
                 const SheetHandle(),
                 const SizedBox(height: 16),
-                Text('字号',
+                Text('文字サイズ',
                     style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
@@ -283,7 +283,7 @@ class _PreviewPageState extends State<PreviewPage> {
                   ],
                 ),
                 const SizedBox(height: 18),
-                Text('行距',
+                Text('行間',
                     style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
@@ -295,7 +295,7 @@ class _PreviewPageState extends State<PreviewPage> {
                     for (final h in const [1.4, 1.7, 2.0])
                       ChoiceChip(
                         label: Text(
-                            h == 1.4 ? '紧凑' : (h == 1.7 ? '标准' : '宽松')),
+                            h == 1.4 ? '狭い' : (h == 1.7 ? '標準' : '広い')),
                         selected: _lineHeight == h,
                         showCheckmark: false,
                         selectedColor: AppColors.primarySoft,
@@ -343,7 +343,7 @@ class _PreviewPageState extends State<PreviewPage> {
               ListTile(
                 leading: Icon(Icons.drive_file_rename_outline,
                     color: AppColors.primary),
-                title: const Text('重命名'),
+                title: const Text('名前を変更'),
                 onTap: () {
                   Navigator.pop(ctx);
                   _renameCurrent();
@@ -351,7 +351,7 @@ class _PreviewPageState extends State<PreviewPage> {
               ),
               ListTile(
                 leading: Icon(Icons.info_outline, color: AppColors.ink3),
-                title: const Text('详情'),
+                title: const Text('詳細'),
                 onTap: () {
                   Navigator.pop(ctx);
                   showFileDetailSheet(context, _current.path, _current.name);
@@ -388,11 +388,11 @@ class _PreviewPageState extends State<PreviewPage> {
         );
         _changed = true;
       });
-      ScaffoldMessenger.of(context).showSnackBar(appSnack('已重命名'));
+      ScaffoldMessenger.of(context).showSnackBar(appSnack('名前を変更しました'));
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context)
-          .showSnackBar(appSnack('重命名失败：$e'));
+          .showSnackBar(appSnack('名前を変更できませんでした：$e'));
     }
   }
 
@@ -400,9 +400,9 @@ class _PreviewPageState extends State<PreviewPage> {
   Future<String?> _promptRename() {
     return showAppInput(
       context: context,
-      title: '重命名',
-      label: '新名称',
-      hint: '输入新名称',
+      title: '名前を変更',
+      label: '新しい名前',
+      hint: '新しい名前を入力',
       initial: _current.name,
     );
   }
@@ -501,7 +501,7 @@ class _PreviewPageState extends State<PreviewPage> {
       child = _buildTextViewer(item);
     } else {
       child = Center(
-        child: Text('暂不支持该类型预览，请下载后查看',
+        child: Text('この形式のファイルはプレビューできません。ダウンロードして開いてください',
             style: TextStyle(color: AppColors.ink3)),
       );
     }
@@ -680,7 +680,7 @@ class _PreviewPageState extends State<PreviewPage> {
       builder: (context, snapshot) {
         if (snapshot.hasError) {
           return Center(
-              child: Text('文本加载失败', style: TextStyle(color: AppColors.ink3)));
+              child: Text('テキストを読み込めませんでした', style: TextStyle(color: AppColors.ink3)));
         }
         if (!snapshot.hasData) {
           return const Center(child: CircularProgressIndicator());
@@ -717,7 +717,7 @@ class _PreviewPageState extends State<PreviewPage> {
         cursorColor: AppColors.primary,
         decoration: InputDecoration(
           border: InputBorder.none,
-          hintText: '输入内容…',
+          hintText: '内容を入力…',
           hintStyle: TextStyle(color: AppColors.ink3),
           contentPadding: const EdgeInsets.all(12),
         ),
@@ -770,7 +770,7 @@ class _PreviewPageState extends State<PreviewPage> {
           Expanded(
             child: _PreviewAction(
               icon: Icons.close,
-              label: '取消',
+              label: 'キャンセル',
               onTap: _exitEdit,
             ),
           ),
@@ -788,36 +788,36 @@ class _PreviewPageState extends State<PreviewPage> {
         if (_textExts.contains(_ext)) ...[
           _PreviewAction(
             icon: Icons.edit_outlined,
-            label: '编辑',
+            label: '編集',
             onTap: _startEdit,
           ),
           _PreviewAction(
             icon: Icons.format_size,
-            label: '字号',
+            label: '文字サイズ',
             onTap: _showReaderSettings,
           ),
         ],
         _PreviewAction(
           icon: Icons.download_outlined,
-          label: '下载',
+          label: 'ダウンロード',
           onTap: _downloadCurrent,
         ),
         if (_isImage || _isVideo) ...[
           _PreviewAction(
             icon: Icons.share_outlined,
-            label: '分享',
+            label: '共有',
             onTap: _shareCurrent,
           ),
           _PreviewAction(
             icon: Icons.delete_outline,
-            label: '删除',
+            label: '削除',
             danger: true,
             onTap: _deleteCurrent,
           ),
         ],
         _PreviewAction(
           icon: Icons.more_horiz,
-          label: '更多',
+          label: 'その他',
           onTap: _showMore,
         ),
       ];

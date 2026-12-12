@@ -1,5 +1,4 @@
 import 'package:cloudpavilion/util/DioUtil.dart';
-import 'package:dio/dio.dart';
 
 /// 用户相关 V4 API
 class UserApi {

@@ -75,15 +75,15 @@ class _SharesPageState extends State<SharesPage> {
     await Clipboard.setData(ClipboardData(text: fullUrl));
     if (mounted) {
       ScaffoldMessenger.of(context)
-          .showSnackBar(appSnack('链接已复制：$fullUrl'));
+          .showSnackBar(appSnack('リンクをコピーしました：$fullUrl'));
     }
   }
 
   Future<void> _deleteShare(Map<String, dynamic> share) async {
     final confirmed = await showAppConfirm(
       context: context,
-      title: '删除分享',
-      content: '确定删除「${share['name']}」的分享链接吗？',
+      title: '共有リンクを削除',
+      content: '「${share['name']}」の共有リンクを削除しますか？',
       danger: true,
     );
     if (!confirmed) return;
@@ -93,31 +93,31 @@ class _SharesPageState extends State<SharesPage> {
       // 网络 / 业务失败：明确提示，避免「已删除」但实际未删
       if (!mounted) return;
       ScaffoldMessenger.of(context)
-          .showSnackBar(appSnack('删除失败：${errorText(e, '未知错误')}'));
+          .showSnackBar(appSnack('削除に失敗しました：${errorText(e, '不明なエラー')}'));
       return;
     }
     _load(showLoading: false);
     if (!mounted) return;
     ScaffoldMessenger.of(context)
-        .showSnackBar(appSnack('已删除分享链接'));
+        .showSnackBar(appSnack('共有リンクを削除しました'));
   }
 
   String _expireText(Map<String, dynamic> share) {
-    if (share['expired'] == true) return '已过期';
+    if (share['expired'] == true) return '期限切れ';
     final expires = share['expires'];
-    if (expires == null || expires.toString().isEmpty) return '永久有效';
+    if (expires == null || expires.toString().isEmpty) return '無期限';
     final dt = DateTime.tryParse(expires.toString());
-    if (dt == null) return '永久有效';
+    if (dt == null) return '無期限';
     final local = dt.toLocal();
-    return '至 ${local.year}-${local.month.toString().padLeft(2, '0')}-${local.day.toString().padLeft(2, '0')}';
+    return '${local.year}/${local.month.toString().padLeft(2, '0')}/${local.day.toString().padLeft(2, '0')} まで';
   }
 
   /// 下载次数文案：优先展示剩余次数，否则展示已下载次数
   String _downloadText(Map<String, dynamic> share) {
     final remain = share['remain_downloads'];
-    if (remain is int && remain > 0) return '剩余 $remain 次';
+    if (remain is int && remain > 0) return 'あと$remain回';
     final downloaded = share['downloaded'];
-    if (downloaded is int && downloaded > 0) return '已下载 $downloaded 次';
+    if (downloaded is int && downloaded > 0) return '$downloaded回ダウンロード済み';
     return '';
   }
 
@@ -136,7 +136,7 @@ class _SharesPageState extends State<SharesPage> {
         return StatefulBuilder(
           builder: (ctx, setState) => AppDialogCard(
             header: Text(
-              '编辑分享',
+              '共有リンクを編集',
               style: TextStyle(
                 fontSize: 17,
                 fontWeight: FontWeight.w700,
@@ -175,7 +175,7 @@ class _SharesPageState extends State<SharesPage> {
                 if (isPrivate) ...[
                   const SizedBox(height: 8),
                   Text(
-                    '访问密码不可修改',
+                    'パスワードは変更できません',
                     style: TextStyle(fontSize: 12, color: AppColors.ink3),
                   ),
                 ],
@@ -183,12 +183,12 @@ class _SharesPageState extends State<SharesPage> {
                 DropdownButtonFormField<int?>(
                   initialValue: null,
                   decoration:
-                      appFieldDecoration('有效期', hint: '永久有效'),
+                      appFieldDecoration('有効期限', hint: '無期限'),
                   items: const [
-                    DropdownMenuItem<int?>(value: null, child: Text('永久')),
-                    DropdownMenuItem<int?>(value: 86400, child: Text('1 天')),
-                    DropdownMenuItem<int?>(value: 604800, child: Text('7 天')),
-                    DropdownMenuItem<int?>(value: 2592000, child: Text('30 天')),
+                    DropdownMenuItem<int?>(value: null, child: Text('無期限')),
+                    DropdownMenuItem<int?>(value: 86400, child: Text('1日')),
+                    DropdownMenuItem<int?>(value: 604800, child: Text('7日')),
+                    DropdownMenuItem<int?>(value: 2592000, child: Text('30日')),
                   ],
                   onChanged: (v) => setState(() => expireSeconds = v),
                 ),
@@ -196,7 +196,7 @@ class _SharesPageState extends State<SharesPage> {
                 Row(
                   children: [
                     Expanded(
-                      child: Text('下载后自动过期',
+                      child: Text('ダウンロード回数で期限切れにする',
                           style: TextStyle(
                               fontSize: 14, color: AppColors.ink)),
                     ),
@@ -214,14 +214,14 @@ class _SharesPageState extends State<SharesPage> {
                       controller: remainController,
                       keyboardType: TextInputType.number,
                       decoration:
-                          appFieldDecoration('下载次数', hint: '达到次数后失效'),
+                          appFieldDecoration('ダウンロード回数', hint: 'この回数に達すると無効になります'),
                     ),
                   ),
               ],
             ),
             actions: [
               AppDialogButton(
-                label: '取消',
+                label: 'キャンセル',
                 onPressed: () => Navigator.pop(ctx),
               ),
               AppDialogButton(
@@ -254,7 +254,7 @@ class _SharesPageState extends State<SharesPage> {
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context)
-          .showSnackBar(appSnack('获取分享信息失败：$e'));
+          .showSnackBar(appSnack('共有リンクの情報を取得できませんでした：$e'));
       return;
     }
     final sourceUri = info['source_uri']?.toString();
@@ -262,8 +262,8 @@ class _SharesPageState extends State<SharesPage> {
       if (!mounted) return;
       final expired = info['expired'] == true || share['expired'] == true;
       ScaffoldMessenger.of(context).showSnackBar(appSnack(expired
-          ? '该分享已过期或源文件不可用，请删除后重新创建'
-          : '无法获取分享源文件，编辑失败'));
+          ? 'この共有リンクは期限切れか、元のファイルを利用できません。削除してから作り直してください'
+          : '共有元のファイルを取得できないため、編集できませんでした'));
       return;
     }
 
@@ -292,12 +292,12 @@ class _SharesPageState extends State<SharesPage> {
         remainDownloads: result.$2,
       );
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(appSnack('分享设置已更新'));
+      ScaffoldMessenger.of(context).showSnackBar(appSnack('共有リンクの設定を更新しました'));
       _load(showLoading: false);
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context)
-          .showSnackBar(appSnack('编辑失败：$e'));
+          .showSnackBar(appSnack('編集に失敗しました：$e'));
     }
   }
 
@@ -312,7 +312,7 @@ class _SharesPageState extends State<SharesPage> {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: pagePad),
             child: PageHeader(
-              title: '我的分享',
+              title: '共有リンク',
               secondary: true,
               leading: IconTile(
                 icon: Icons.arrow_back_ios_new,
@@ -326,13 +326,13 @@ class _SharesPageState extends State<SharesPage> {
           Padding(
             padding: EdgeInsets.fromLTRB(pagePad, 0, pagePad, 6),
             child: SectionHeader(
-              title: '全部分享',
+              title: 'すべての共有リンク',
               count: '${_shares.length}',
               trailing: SortChip(
                 options: const [
-                  SortOption('time', '按时间'),
-                  SortOption('views', '按访问量'),
-                  SortOption('expired', '按是否过期'),
+                  SortOption('time', '作成日時順'),
+                  SortOption('views', 'アクセス数順'),
+                  SortOption('expired', '有効期限の状態順'),
                 ],
                 value: _sortBy,
                 enableDirection: false,
@@ -346,8 +346,8 @@ class _SharesPageState extends State<SharesPage> {
                 : _shares.isEmpty
                     ? const EmptyState(
                         icon: Icons.link,
-                        title: '暂无分享',
-                        subtitle: '在「存储」页长按文件即可创建分享链接',
+                        title: '共有リンクはありません',
+                        subtitle: '「ファイル」タブでファイルを長押しすると、共有リンクを作成できます',
                       )
                     : RefreshIndicator(
                         onRefresh: _load,
@@ -362,7 +362,7 @@ class _SharesPageState extends State<SharesPage> {
                             final isPrivate = share['is_private'] == true;
                             final dlText = _downloadText(share);
                             final meta = [
-                              '访问 ${share['visited'] ?? 0} 次',
+                              '${share['visited'] ?? 0}回アクセス',
                               if (dlText.isNotEmpty) dlText,
                               _expireText(share),
                             ].join(' · ');
@@ -397,13 +397,13 @@ class _SharesPageState extends State<SharesPage> {
                                 itemBuilder: (ctx) => const [
                                   PopupMenuItem(
                                       value: 'copy',
-                                      child: Text('复制链接')),
+                                      child: Text('リンクをコピー')),
                                   PopupMenuItem(
                                       value: 'edit',
-                                      child: Text('编辑分享')),
+                                      child: Text('共有リンクを編集')),
                                   PopupMenuItem(
                                       value: 'delete',
-                                      child: Text('删除分享')),
+                                      child: Text('共有リンクを削除')),
                                 ],
                                 onSelected: (value) {
                                   if (value == 'copy') {

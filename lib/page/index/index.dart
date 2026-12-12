@@ -170,7 +170,7 @@ class _IndexState extends State<Index>
                         padding: EdgeInsets.fromLTRB(pagePad,
                             _folderStack.isEmpty ? 20 : 0, pagePad, 6),
                         child: SectionHeader(
-                          title: '全部文件',
+                          title: 'すべてのファイル',
                           // 分页后 currentList 只是已加载部分：有总数时显示
                           // 「已加载/总数」，让用户知道下方还可继续加载
                           count: _totalItems > currentList.length
@@ -178,10 +178,10 @@ class _IndexState extends State<Index>
                               : '${currentList.length}',
                           trailing: SortChip(
                             options: const [
-                              SortOption('', '默认排序'),
-                              SortOption('name', '按名称'),
-                              SortOption('size', '按大小'),
-                              SortOption('updated_at', '按修改时间'),
+                              SortOption('', 'デフォルト'),
+                              SortOption('name', '名前順'),
+                              SortOption('size', 'サイズ順'),
+                              SortOption('updated_at', '更新日時順'),
                             ],
                             value: _orderBy,
                             direction: _orderDirection,
@@ -203,9 +203,9 @@ class _IndexState extends State<Index>
                       hasScrollBody: false,
                       child: EmptyState(
                         icon: Icons.cloud_outlined,
-                        title: '这里空空如也',
-                        subtitle: '上传你的第一个文件，开启云端之旅',
-                        actionLabel: '上传文件',
+                        title: 'ファイルがありません',
+                        subtitle: '最初のファイルをアップロードしてみましょう',
+                        actionLabel: 'ファイルをアップロード',
                         onAction: onUpload,
                       ),
                     )
@@ -301,7 +301,7 @@ class _IndexState extends State<Index>
           icon: Icons.close,
           onTap: exitSelection,
         ),
-        title: '已选 ${selected.length} 项',
+        title: '${selected.length}件選択中',
         actions: [
           TextButton(
             onPressed: () => selectAll(currentList),
@@ -310,7 +310,7 @@ class _IndexState extends State<Index>
               textStyle: const TextStyle(
                   fontSize: 13, fontWeight: FontWeight.w600),
             ),
-            child: const Text('全选'),
+            child: const Text('すべて選択'),
           ),
         ],
       );
@@ -328,7 +328,7 @@ class _IndexState extends State<Index>
             children: [
               if (_folderStack.isEmpty)
                 Text(
-                  '存储',
+                  'ファイル',
                   style: TextStyle(
                     fontSize: 22,
                     fontWeight: FontWeight.w700,
@@ -425,7 +425,7 @@ class _IndexState extends State<Index>
               const SheetHandle(),
               const SizedBox(height: 16),
               Text(
-                '快速操作',
+                'クイック操作',
                 style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
@@ -436,7 +436,7 @@ class _IndexState extends State<Index>
                 icon: Icons.file_upload_outlined,
                 color: AppColors.primary,
                 bg: AppColors.primarySoft,
-                label: '上传文件',
+                label: 'ファイルをアップロード',
                 onTap: () {
                   Navigator.pop(ctx);
                   onUpload();
@@ -446,7 +446,7 @@ class _IndexState extends State<Index>
                 icon: Icons.create_new_folder_outlined,
                 color: FileType.IMAGE.fg,
                 bg: FileType.IMAGE.bg,
-                label: '新建文件夹',
+                label: '新しいフォルダ',
                 onTap: () {
                   Navigator.pop(ctx);
                   onCreateFolder();
@@ -456,7 +456,7 @@ class _IndexState extends State<Index>
                 icon: Icons.note_add_outlined,
                 color: FileType.AUDIO.fg,
                 bg: FileType.AUDIO.bg,
-                label: '新建文件',
+                label: '新しいファイル',
                 onTap: () {
                   Navigator.pop(ctx);
                   onCreateFile();
@@ -466,7 +466,7 @@ class _IndexState extends State<Index>
                 icon: Icons.cloud_download_outlined,
                 color: FileType.DOC.fg,
                 bg: FileType.DOC.bg,
-                label: '离线下载',
+                label: 'オフラインダウンロード',
                 onTap: () {
                   Navigator.pop(ctx);
                   _offlineDownload();
@@ -561,30 +561,32 @@ class _IndexState extends State<Index>
   Widget _buildBreadcrumb() {
     final segments = <Widget>[
       _BreadcrumbSegment(
-        label: '我的存储',
+        label: 'マイファイル',
         active: _folderStack.isEmpty,
         onTap: _folderStack.isEmpty ? null : () => _jumpToLevel(0),
       ),
     ];
     for (var i = 0; i < _folderStack.length; i++) {
       final isLast = i == _folderStack.length - 1;
-      segments.add(Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 6),
-        child: Text('›',
-            style: TextStyle(
-                fontSize: 16,
-                height: 1,
-                color: AppColors.ink3.withValues(alpha: 0.7))),
-      ));
+      segments.add(Text('›',
+          style: TextStyle(
+              fontSize: 16,
+              height: 1,
+              color: AppColors.ink3.withValues(alpha: 0.7))));
       segments.add(_BreadcrumbSegment(
         label: _folderStack[i].name,
         active: isLast,
         onTap: isLast ? null : () => _jumpToLevel(i + 1),
       ));
     }
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      child: Row(children: segments),
+    // 各段に左右 10px の余白を入れているため、全体を 10px 左へ寄せて
+    // 文字の左端をタイトルと揃える
+    return Transform.translate(
+      offset: const Offset(-10, 0),
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: Row(children: segments),
+      ),
     );
   }
 
@@ -691,7 +693,7 @@ class _IndexState extends State<Index>
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context)
-            .showSnackBar(appSnack('加载更多失败：${errorText(e, '请重试')}'));
+            .showSnackBar(appSnack('続きを読み込めませんでした：${errorText(e, 'もう一度お試しください')}'));
       }
     } finally {
       _loadingMore = false;
@@ -702,7 +704,7 @@ class _IndexState extends State<Index>
   void _showLoadError(Object e) {
     if (!mounted) return;
     ScaffoldMessenger.of(context)
-        .showSnackBar(appSnack('加载失败：${errorText(e, '请下拉刷新重试')}'));
+        .showSnackBar(appSnack('読み込みに失敗しました：${errorText(e, '下に引っ張って更新してください')}'));
   }
 
   /// 滚动到底部时自动加载下一页
@@ -916,7 +918,7 @@ class _IndexState extends State<Index>
 
   String _metaOf(FileItemModel obj) {
     if (obj.isDir) {
-      return '文件夹 · ${_formatTime(obj.updatedAt)}';
+      return 'フォルダ · ${_formatTime(obj.updatedAt)}';
     }
     return '${formatBytes(obj.size)} · ${_formatTime(obj.updatedAt)}';
   }
@@ -982,7 +984,7 @@ class _IndexState extends State<Index>
               const SheetHandle(),
               const SizedBox(height: 16),
               Text(
-                '更多操作',
+                'その他の操作',
                 style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
@@ -993,7 +995,7 @@ class _IndexState extends State<Index>
                 icon: Icons.drive_file_rename_outline,
                 color: AppColors.primary,
                 bg: AppColors.primarySoft,
-                label: '重命名',
+                label: '名前を変更',
                 onTap: () {
                   Navigator.pop(ctx);
                   batchRename(selected.toList());
@@ -1003,7 +1005,7 @@ class _IndexState extends State<Index>
                 icon: Icons.drive_file_move_outline,
                 color: FileType.IMAGE.fg,
                 bg: FileType.IMAGE.bg,
-                label: '移动 / 复制',
+                label: '移動 / コピー',
                 onTap: () {
                   Navigator.pop(ctx);
                   batchMove(selected.toList());
@@ -1013,7 +1015,7 @@ class _IndexState extends State<Index>
                 icon: Icons.archive_outlined,
                 color: FileType.DOC.fg,
                 bg: FileType.DOC.bg,
-                label: '压缩为 ZIP',
+                label: 'ZIPに圧縮',
                 onTap: () {
                   Navigator.pop(ctx);
                   _batchCompress();
@@ -1024,7 +1026,7 @@ class _IndexState extends State<Index>
                   icon: Icons.unarchive_outlined,
                   color: FileType.AUDIO.fg,
                   bg: FileType.AUDIO.bg,
-                  label: '解压',
+                  label: '解凍',
                   onTap: () {
                     Navigator.pop(ctx);
                     _batchExtract();
@@ -1034,13 +1036,13 @@ class _IndexState extends State<Index>
                 icon: Icons.info_outline,
                 color: AppColors.info,
                 bg: AppColors.infoBg,
-                label: '详情',
+                label: '詳細',
                 onTap: () {
                   Navigator.pop(ctx);
                   if (selected.length != 1) {
                     if (!mounted) return;
                     ScaffoldMessenger.of(context)
-                        .showSnackBar(appSnack('详情仅支持选择单个文件'));
+                        .showSnackBar(appSnack('詳細はファイルを1つだけ選んで表示してください'));
                     return;
                   }
                   final obj = selected.first;
@@ -1060,7 +1062,7 @@ class _IndexState extends State<Index>
         selected.where((e) => _isArchiveFile(e.name)).toList();
     if (archives.isEmpty) return;
     final confirmed = await showConfirmDialog(
-        '解压', '确定将选中的 ${archives.length} 个压缩包解压到所选目录吗？');
+        '解凍', '選択した${archives.length}件の圧縮ファイルを、指定したフォルダに解凍しますか？');
     if (confirmed != true) return;
     final dir = await SpUtils.getString('currentMenu');
     if (!mounted) return;
@@ -1069,8 +1071,8 @@ class _IndexState extends State<Index>
       context,
       startUri: dir.isEmpty ? FileApi.myRootUri : dir,
       allowCopy: false,
-      title: '解压到',
-      confirmLabel: '解压到此',
+      title: '解凍先',
+      confirmLabel: 'ここに解凍',
     );
     if (pick == null) return;
     exitSelection();
@@ -1078,13 +1080,13 @@ class _IndexState extends State<Index>
       try {
         final task = await WorkflowApi.extractArchive(obj.path, pick.uri);
         final id = task['id']?.toString() ?? '';
-        WorkflowTaskManager.instance.track(id, '解压 ${obj.name}');
+        WorkflowTaskManager.instance.track(id, '${obj.name} の解凍');
       } catch (_) {}
     }
     _refresh();
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-        appSnack('已创建解压任务，后台处理中，完成后将通知你'));
+        appSnack('解凍を開始しました。完了したらお知らせします'));
   }
 
   /// 是否为可解压的压缩包
@@ -1124,7 +1126,7 @@ class _IndexState extends State<Index>
   /// 文件夹打包下载：服务器压缩为 zip → 任务完成后自动下载
   Future<void> _downloadFolder(FileItemModel obj) async {
     final confirmed = await showConfirmDialog(
-        '打包下载', '将「${obj.name}」压缩为 zip 后自动下载到本地？');
+        'ZIPでダウンロード', '「${obj.name}」をZIPに圧縮して、この端末にダウンロードしますか？');
     if (confirmed != true) return;
     final dir = await SpUtils.getString('currentMenu');
     if (dir.isEmpty) return;
@@ -1134,13 +1136,13 @@ class _IndexState extends State<Index>
       final taskId = task['id']?.toString() ?? '';
       if (!mounted) return;
       ScaffoldMessenger.of(context)
-          .showSnackBar(appSnack('已创建打包任务，完成后将自动开始下载'));
+          .showSnackBar(appSnack('圧縮を開始しました。完了すると自動でダウンロードが始まります'));
       if (taskId.isNotEmpty) {
         final ok = await _pollTask(taskId);
         if (!mounted) return;
         if (!ok) {
           ScaffoldMessenger.of(context)
-              .showSnackBar(appSnack('打包失败，请稍后重试'));
+              .showSnackBar(appSnack('圧縮に失敗しました。しばらくしてから再度お試しください'));
           return;
         }
       }
@@ -1148,12 +1150,12 @@ class _IndexState extends State<Index>
       DownloadManager.instance.startDownload('${obj.name}.zip', url, sourceUri: zipUri);
       if (!mounted) return;
       ScaffoldMessenger.of(context)
-          .showSnackBar(appSnack('开始下载 ${obj.name}.zip'));
+          .showSnackBar(appSnack('${obj.name}.zip のダウンロードを開始しました'));
       _refresh();
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context)
-          .showSnackBar(appSnack('打包下载失败：$e'));
+          .showSnackBar(appSnack('ZIPでのダウンロードに失敗しました：$e'));
     }
   }
 
@@ -1165,11 +1167,11 @@ class _IndexState extends State<Index>
       context,
       startUri: dir.isEmpty ? FileApi.myRootUri : dir,
       allowCopy: false,
-      title: '压缩到',
-      confirmLabel: '压缩到此',
+      title: '圧縮ファイルの保存先',
+      confirmLabel: 'ここに保存',
     );
     if (pick == null) return;
-    var name = await showInputDialog('压缩为 ZIP', '压缩包名称',
+    var name = await showInputDialog('ZIPに圧縮', '圧縮ファイル名',
         initial: 'archive.zip');
     if (name == null || name.isEmpty) return;
     if (!name.toLowerCase().endsWith('.zip')) name = '$name.zip';
@@ -1178,22 +1180,22 @@ class _IndexState extends State<Index>
       final task = await WorkflowApi.createArchive(
           items.map((e) => e.path).toList(), dst);
       final id = task['id']?.toString() ?? '';
-      WorkflowTaskManager.instance.track(id, '压缩 $name');
+      WorkflowTaskManager.instance.track(id, '$name の圧縮');
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context)
-          .showSnackBar(appSnack('压缩任务创建失败：$e'));
+          .showSnackBar(appSnack('圧縮を開始できませんでした：$e'));
       return;
     }
     _refresh();
     if (!mounted) return;
     ScaffoldMessenger.of(context)
-        .showSnackBar(appSnack('已创建压缩任务，后台处理中，完成后将通知你'));
+        .showSnackBar(appSnack('圧縮を開始しました。完了したらお知らせします'));
   }
 
   /// 新建文件夹
   void onCreateFolder() async {
-    final name = await showInputDialog('新建文件夹', '文件夹名称');
+    final name = await showInputDialog('新しいフォルダ', 'フォルダ名');
     if (name == null || name.isEmpty) return;
     final menu = await SpUtils.getString('currentMenu');
     if (menu.isEmpty) return;
@@ -1203,7 +1205,7 @@ class _IndexState extends State<Index>
       // 网络 / 业务失败：明确提示，避免「已创建」但实际未创建
       if (!mounted) return;
       ScaffoldMessenger.of(context)
-          .showSnackBar(appSnack('新建文件夹失败：${errorText(e, '未知错误')}'));
+          .showSnackBar(appSnack('フォルダを作成できませんでした：${errorText(e, '不明なエラー')}'));
       return;
     }
     _refresh();
@@ -1232,13 +1234,13 @@ class _IndexState extends State<Index>
     }
     if (!mounted) return;
     ScaffoldMessenger.of(context)
-        .showSnackBar(appSnack('已添加 $added 个上传任务，可在「传输」页查看进度'));
+        .showSnackBar(appSnack('$added件のアップロードを追加しました。進行状況は「転送」タブで確認できます'));
   }
 
   /// 新建文件（创建空文本文件）
   void onCreateFile() async {
-    final name = await showInputDialog('新建文件', '文件名（如：笔记.txt）',
-        initial: '新建文件.txt');
+    final name = await showInputDialog('新しいファイル', 'ファイル名（例：メモ.txt）',
+        initial: '新しいファイル.txt');
     if (name == null || name.isEmpty) return;
     final menu = await SpUtils.getString('currentMenu');
     if (menu.isEmpty) return;
@@ -1248,13 +1250,13 @@ class _IndexState extends State<Index>
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context)
-          .showSnackBar(appSnack('新建文件失败：$e'));
+          .showSnackBar(appSnack('ファイルを作成できませんでした：$e'));
       return;
     }
     _refresh();
     if (!mounted) return;
     ScaffoldMessenger.of(context)
-        .showSnackBar(appSnack('已创建「$name」'));
+        .showSnackBar(appSnack('「$name」を作成しました'));
   }
 
   /// 离线下载：服务器后台下载链接到当前目录
@@ -1292,9 +1294,9 @@ class _BreadcrumbSegment extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        // 所有段（含选中态胶囊）水平内边距一律归零，保证面包屑与
-        // 标题、「全部文件」等统计行保持同一左对齐边距，全页面无错位
-        padding: const EdgeInsets.symmetric(vertical: 5),
+        // 選択中の丸い背景から文字がはみ出さないよう左右にも余白を入れる
+        // （左端の揃えは _buildBreadcrumb 側で全体を左へ寄せて調整）
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
         decoration: active
             ? BoxDecoration(
                 color: AppColors.primarySoft.withValues(alpha: 0.8),

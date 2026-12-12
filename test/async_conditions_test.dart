@@ -122,7 +122,7 @@ void main() {
       await UploadManager.instance.restore();
       final t = UploadManager.instance.tasks.single;
       expect(t.status, UploadStatus.failed);
-      expect(t.error, '上传已中断');
+      expect(t.error, 'アップロードが中断されました');
     });
 
     test('finished 任务保持 finished', () async {

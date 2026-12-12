@@ -35,3 +35,10 @@ android/.kotlin/
 .flutter-plugins
 .flutter-plugins-dependencies
 
+
+# 署名鍵・秘密情報（android/.gitignore でも除外済みだが、置き場所を問わず防ぐ）
+*.jks
+*.keystore
+*.jks.base64
+key.properties
+local.properties

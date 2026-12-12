@@ -197,7 +197,7 @@ class AudioPlayerService extends ChangeNotifier {
       await _player.seek(Duration.zero, index: index);
       if (!_player.playing) await _player.play();
     } catch (e) {
-      error = '播放失败，请检查网络后重试';
+      error = '再生できませんでした。ネットワークを確認してから再度お試しください';
       notifyListeners();
     }
   }
@@ -343,7 +343,7 @@ class AudioPlayerService extends ChangeNotifier {
       _prefetchNextCover();
       _evictCacheIfNeeded();
     } catch (e) {
-      error = '音频加载失败，请检查网络后重试';
+      error = '音声を読み込めませんでした。ネットワークを確認してから再度お試しください';
     } finally {
       loading = false;
       notifyListeners();
